@@ -1,0 +1,40 @@
+---
+description: Git commit message convention
+alwaysApply: true
+---
+
+# Commit messages
+
+Use [Conventional Commits](https://www.conventionalcommits.org/) in English.
+
+```
+<type>: <imperative summary>
+
+<why, 1-2 sentences>
+```
+
+- Subject: lowercase after the type, no trailing period, 72 characters or less
+- Body: why the change exists, not a file list
+- One concern per commit
+
+## Types
+
+- `feat`: user-facing behavior
+- `fix`: bug fix
+- `refactor`: same behavior, clearer structure
+- `style`: visuals or copy only
+- `test`: tests only
+- `chore`: tooling, deps, ignore files
+
+## Examples
+
+```
+feat: add the salary hamster mini app
+
+Show today's pay ticking during work hours, and let people change
+workdays and contract terms from the desk.
+```
+
+```
+style: switch the hero amount between decimal and integer
+```

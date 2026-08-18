@@ -1,0 +1,68 @@
+.cal-legend {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 0 0 14px;
+  font-size: 15px;
+  color: #1a1a1a;
+}
+
+.cal-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cal-legend-swatch {
+  width: 16px;
+  height: 16px;
+  border: 2px solid #1a1a1a;
+  border-radius: 6px 7px 5px 6px;
+  background: #fffef9;
+}
+
+.cal-legend-swatch.is-on {
+  background: #1a1a1a;
+}
+
+.cal-weekdays,
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+}
+
+.cal-weekdays span {
+  font-size: 12px;
+  text-align: center;
+  color: #444;
+}
+
+.cal-empty {
+  aspect-ratio: 1;
+}
+
+.cal-day {
+  aspect-ratio: 1;
+  border: 2px solid #1a1a1a;
+  border-radius: 12px 14px 10px 13px;
+  background: #fffef9;
+  color: #1a1a1a;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.cal-day.is-on {
+  background: #1a1a1a;
+  color: #fffef9;
+}
+
+.cal-day.is-today:not(.is-on) {
+  box-shadow: none;
+  background: #fffef9;
+}
+
+.cal-day.is-today {
+  outline: 2px dashed #1a1a1a;
+  outline-offset: 1px;
+}

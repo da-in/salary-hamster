@@ -1,0 +1,76 @@
+.app {
+  min-height: 100dvh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: calc(12px + env(safe-area-inset-top)) 20px
+    calc(24px + env(safe-area-inset-bottom));
+}
+
+.app-brand {
+  width: 100%;
+  max-width: 420px;
+}
+
+.app-name {
+  margin: 0;
+  font-family: 'OkMallangW', 'DearFromsol', sans-serif;
+  font-size: 22px;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: #1a1a1a;
+}
+
+.earned {
+  margin: 28px 0 0;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.earned-value {
+  font-family: 'OkMallangW', 'DearFromsol', sans-serif;
+  font-size: clamp(40px, 12vw, 56px);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+  text-align: center;
+}
+
+.earned-dots {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.earned-dots span {
+  width: 10px;
+  height: 10px;
+  border: 2px solid #1a1a1a;
+  border-radius: 5px 6px 4px 5px;
+  background: #fffef9;
+}
+
+.earned-dots span.is-on {
+  background: #1a1a1a;
+}
+
+.status {
+  margin: 10px 0 0;
+  min-height: 1.4em;
+  font-size: 22px;
+  color: #444;
+  text-align: center;
+}
+
+.status-empty {
+  visibility: hidden;
+}
