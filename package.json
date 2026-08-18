@@ -8,7 +8,8 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build && ait build",
+    "build": "tsc -b && vite build",
+    "build:ait": "pnpm build && ait build",
     "lint": "oxlint",
     "preview": "vite preview",
     "deploy": "ait deploy",

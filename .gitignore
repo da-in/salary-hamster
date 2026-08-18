@@ -24,6 +24,7 @@ dist-ssr
 *.sw?
 
 *.ait
+.vercel
 
 # Secrets & local env
 .env
