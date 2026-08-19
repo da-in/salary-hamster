@@ -1,3 +1,5 @@
+@import './assets/tokens.css';
+
 @font-face {
   font-family: 'DearFromsol';
   src: url('https://cdn.jsdelivr.net/gh/Project-Noonnu/2607161334@griun-fromsol-rg/griun-fromsol-rg/Griun_Fromsol-Rg.woff2')
@@ -15,12 +17,8 @@
 }
 
 :root {
-  color: #1a1a1a;
-  font-family:
-    'DearFromsol',
-    'Apple SD Gothic Neo',
-    'Noto Sans KR',
-    sans-serif;
+  color: var(--ink);
+  font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -30,7 +28,7 @@
 
 body {
   margin: 0;
-  background: #fffef9;
+  background-color: var(--paper);
   overscroll-behavior: none;
 }
 

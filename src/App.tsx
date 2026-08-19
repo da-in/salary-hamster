@@ -56,35 +56,32 @@ export default function App() {
       <header className="app-brand">
         <p className="app-name">월급받는 햄사원</p>
       </header>
-      <button
-        type="button"
-        className="earned"
-        aria-live="polite"
-        aria-label={
-          earnedFormat === 'decimal'
-            ? '소수점 없이 보기'
-            : '소수점 두 자리로 보기'
-        }
-        onClick={() =>
-          setEarnedFormat((current) =>
-            current === 'decimal' ? 'integer' : 'decimal',
-          )
-        }
-      >
-        <span className="earned-value">{formatWon(earned, earnedFormat)}</span>
-        <span className="earned-dots" aria-hidden="true">
-          <span className={earnedFormat === 'decimal' ? 'is-on' : undefined} />
-          <span className={earnedFormat === 'integer' ? 'is-on' : undefined} />
-        </span>
-      </button>
-      {copy ? <p className="status">{copy}</p> : <p className="status status-empty">&nbsp;</p>}
+      <div className="hero">
+        <button
+          type="button"
+          className="earned"
+          aria-live="polite"
+          aria-label={
+            earnedFormat === 'decimal'
+              ? '소수점 없이 보기'
+              : '소수점 두 자리로 보기'
+          }
+          onClick={() =>
+            setEarnedFormat((current) =>
+              current === 'decimal' ? 'integer' : 'decimal',
+            )
+          }
+        >
+          <span className="earned-value">{formatWon(earned, earnedFormat)}</span>
+          <span className="earned-dots" aria-hidden="true">
+            <span className={earnedFormat === 'decimal' ? 'is-on' : undefined} />
+            <span className={earnedFormat === 'integer' ? 'is-on' : undefined} />
+          </span>
+        </button>
+        {copy ? <p className="status">{copy}</p> : <p className="status status-empty">&nbsp;</p>}
+      </div>
       <Stage
         working={state === 'working'}
-        monthLabel={resolved.month}
-        workdayCount={resolved.selectedDays.length}
-        salary={resolved.salary}
-        start={resolved.start}
-        end={resolved.end}
         onOpenCalendar={() => setSheet('calendar')}
         onOpenContract={() => setSheet('contract')}
       />

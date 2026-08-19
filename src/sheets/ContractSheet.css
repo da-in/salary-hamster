@@ -1,66 +1,207 @@
-.contract-preamble {
-  margin: 0 0 16px;
-  font-size: 15px;
-  color: #1a1a1a;
+.contract-root {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 16px calc(20px + env(safe-area-inset-bottom));
 }
 
-.field {
+.contract-backdrop {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  background: rgba(26, 26, 26, 0.32);
+}
+
+.contract-stage {
+  position: relative;
+  width: min(100%, 340px);
+  margin: 14px 10px 10px;
+}
+
+.contract-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: #f3ead8;
+  border: calc(var(--stroke) * 1px) solid var(--ink);
+  border-radius: 18px 22px 16px 20px;
+}
+
+.contract-layer.is-back {
+  transform: rotate(-3.4deg) translate(-8px, 8px);
+  background: #eadfc8;
+}
+
+.contract-layer.is-mid {
+  transform: rotate(2.6deg) translate(9px, 4px);
+  background: #f6f0e3;
+}
+
+.contract-paper {
+  position: relative;
+  z-index: 1;
+  max-height: min(82dvh, 680px);
+  overflow: auto;
+  background: var(--paper);
+  border: calc(var(--stroke) * 1px) solid var(--ink);
+  border-radius: 16px 20px 14px 18px;
+  padding: 28px 20px 16px;
+}
+
+.contract-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 2;
+  border: calc(var(--stroke-thin) * 1px) solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 13px;
+  padding: 3px 9px;
+  border-radius: var(--radius-sm);
+}
+
+.contract-frame {
+  min-height: 420px;
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  margin-bottom: 14px;
-  font-size: 13px;
-  color: #444;
 }
 
-.field input {
-  border: 2px solid #1a1a1a;
-  border-radius: 12px 16px 10px 14px;
-  padding: 12px 14px;
-  background: #fffef9;
-  color: #1a1a1a;
+.contract-title {
+  margin: 0 0 12px;
+  padding: 0 0.32em 10px 0;
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 400;
+  letter-spacing: 0.32em;
+  text-align: center;
+  color: var(--ink);
+  border-bottom: calc(var(--stroke-thin) * 1px) solid var(--ink);
+}
+
+.contract-preamble {
+  margin: 14px 0 22px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ink);
+  text-align: center;
+}
+
+.contract-article {
+  margin: 0 0 18px;
+}
+
+.contract-article h3 {
+  margin: 0 0 8px;
+  font-family: var(--font-body);
   font-size: 16px;
   font-weight: 400;
+  color: var(--ink);
 }
 
-.field input:focus {
-  outline: 2px dashed #1a1a1a;
-  outline-offset: 2px;
+.contract-article h3 span {
+  font-size: inherit;
+}
+
+.contract-clause {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 6px;
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.8;
+  color: var(--ink);
+}
+
+.contract-blank {
+  display: inline-flex;
+  align-items: baseline;
+}
+
+.contract-blank input {
+  border: 0;
+  border-bottom: calc(var(--stroke-thin) * 1px) solid var(--ink);
+  border-radius: 0;
+  padding: 0 2px 2px;
+  background: transparent;
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 400;
+  text-align: center;
+  line-height: 1.4;
+}
+
+.contract-blank.is-salary input {
+  width: 8.4em;
+}
+
+.contract-blank.is-time input {
+  width: 7.4em;
+}
+
+.contract-blank input:focus {
+  outline: none;
+  border-bottom-style: dashed;
+}
+
+.contract-blank input[type='time']::-webkit-calendar-picker-indicator {
+  opacity: 0.45;
+  cursor: pointer;
+  scale: 0.85;
+}
+
+.contract-date {
+  margin: auto 0 8px;
+  padding-top: 12px;
+  font-size: 15px;
+  text-align: right;
+  color: var(--ink);
 }
 
 .contract-sign {
-  margin-top: 28px;
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  gap: 4px;
+  gap: 2px;
 }
 
 .contract-sign-role {
   margin: 0;
   font-size: 13px;
-  color: #444;
+  color: var(--muted);
 }
 
 .contract-sign-row {
+  position: relative;
   display: flex;
   align-items: flex-end;
-  gap: 8px;
+  gap: 4px;
+  min-height: 56px;
 }
 
 .contract-sign-name {
-  margin: 0 0 4px;
+  margin: 0 28px 4px 0;
   font-size: 22px;
-  color: #1a1a1a;
+  color: var(--ink);
 }
 
 .contract-sign-stamp {
-  width: 52px;
-  height: 52px;
+  position: absolute;
+  right: -8px;
+  bottom: -4px;
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+  user-select: none;
   transform: rotate(-8deg);
+  pointer-events: none;
 }
 
 .contract-sign-line {
-  width: 128px;
-  border-top: 2px solid #1a1a1a;
+  width: 148px;
+  border-top: calc(var(--stroke-thin) * 1px) solid var(--ink);
 }

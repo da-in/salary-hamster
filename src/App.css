@@ -1,4 +1,5 @@
 .app {
+  position: relative;
   min-height: 100dvh;
   min-height: 100svh;
   display: flex;
@@ -15,15 +16,24 @@
 
 .app-name {
   margin: 0;
-  font-family: 'OkMallangW', 'DearFromsol', sans-serif;
+  font-family: var(--font-display);
   font-size: 22px;
   font-weight: 400;
   letter-spacing: 0;
-  color: #1a1a1a;
+  color: var(--ink);
+}
+
+.hero {
+  position: absolute;
+  top: max(18%, calc(env(safe-area-inset-top) + 56px));
+  left: 20px;
+  right: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .earned {
-  margin: 28px 0 0;
   border: 0;
   padding: 0;
   background: transparent;
@@ -36,13 +46,14 @@
 }
 
 .earned-value {
-  font-family: 'OkMallangW', 'DearFromsol', sans-serif;
+  font-family: var(--font-display);
   font-size: clamp(40px, 12vw, 56px);
   font-weight: 400;
   letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums;
   line-height: 1.1;
   text-align: center;
+  color: var(--ink);
 }
 
 .earned-dots {
@@ -54,20 +65,20 @@
 .earned-dots span {
   width: 10px;
   height: 10px;
-  border: 2px solid #1a1a1a;
+  border: calc(var(--stroke-thin) * 1px) solid var(--ink);
   border-radius: 5px 6px 4px 5px;
-  background: #fffef9;
+  background: var(--paper);
 }
 
 .earned-dots span.is-on {
-  background: #1a1a1a;
+  background: var(--ink);
 }
 
 .status {
   margin: 10px 0 0;
   min-height: 1.4em;
   font-size: 22px;
-  color: #444;
+  color: var(--muted);
   text-align: center;
 }
 

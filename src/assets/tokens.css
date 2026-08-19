@@ -1,0 +1,21 @@
+:root {
+  --ink: #1a1a1a;
+  --paper: #fffef9;
+  --paper-line: rgba(26, 26, 26, 0.08);
+  --muted: #444;
+  --muted-soft: #333;
+  --accent: #6b4226;
+  --accent-light: #c4a574;
+
+  --stroke: 3;
+  --stroke-thin: 2.2;
+  --stroke-bold: 3.4;
+
+  --radius-sm: 10px 12px 8px 11px;
+  --radius-md: 14px 18px 12px 16px;
+  --radius-lg: 22px 18px 0 0;
+
+  --font-display: 'OkMallangW', 'DearFromsol', 'Apple SD Gothic Neo', 'Noto Sans KR',
+    sans-serif;
+  --font-body: 'DearFromsol', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+}

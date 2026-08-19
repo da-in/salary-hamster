@@ -1,28 +1,10 @@
 .hamster {
-  width: 168px;
+  width: 148px;
   height: auto;
-  margin-bottom: -10px;
-  transform: rotate(3deg);
+  margin-bottom: -68px;
+  pointer-events: none;
+  user-select: none;
+  transform: rotate(2deg);
   transform-origin: 50% 90%;
-  z-index: 3;
-}
-
-.hamster.is-working {
-  animation: hamster-work 1.8s ease-in-out infinite;
-}
-
-@keyframes hamster-work {
-  0%,
-  100% {
-    transform: rotate(3deg) translateY(0);
-  }
-  50% {
-    transform: rotate(5deg) translateY(-5px);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hamster.is-working {
-    animation: none;
-  }
+  z-index: 2;
 }

@@ -1,8 +1,8 @@
+import type { CSSProperties } from 'react';
 import {
   monthKey,
   type AppSettings,
 } from '../earnings/index.ts';
-import { Sheet } from './Sheet.tsx';
 import './CalendarSheet.css';
 
 type CalendarSheetProps = {
@@ -34,6 +34,7 @@ export function CalendarSheet({ settings, now, onChange, onClose }: CalendarShee
     if (index < offset) return null;
     return index - offset + 1;
   });
+  const rows = Math.ceil(cells.length / 7);
 
   function toggle(day: number) {
     const next = selected.has(day)
@@ -45,41 +46,65 @@ export function CalendarSheet({ settings, now, onChange, onClose }: CalendarShee
   const [, monthRaw] = settings.month.split('-');
 
   return (
-    <Sheet title={`${Number(monthRaw)}월 근무일`} onClose={onClose}>
-      <div className="cal-legend" aria-label="근무일 안내">
-        <span className="cal-legend-item">
-          <span className="cal-legend-swatch is-on" aria-hidden="true" />
-          근무
-        </span>
-        <span className="cal-legend-item">
-          <span className="cal-legend-swatch" aria-hidden="true" />
-          휴무
-        </span>
+    <div className="cal-root">
+      <button type="button" className="cal-backdrop" aria-label="닫기" onClick={onClose} />
+      <div className="cal-stage">
+        <div className="cal-rings" aria-hidden="true">
+          <span />
+          <span />
+          <span />
+          <span />
+        </div>
+        <article
+          className="cal-board"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="cal-title"
+        >
+          <button type="button" className="cal-close" onClick={onClose}>
+            닫기
+          </button>
+          <header className="cal-head">
+            <h2 id="cal-title" className="cal-title">
+              {Number(monthRaw)}월 근무일
+            </h2>
+          </header>
+          <div className="cal-weekdays">
+            {WEEKDAYS.map((label) => (
+              <span key={label}>{label}</span>
+            ))}
+          </div>
+          <div className="cal-grid" style={{ '--cal-rows': rows } as CSSProperties}>
+            {cells.map((day, index) => {
+              if (day == null) {
+                return <span key={`empty-${index}`} className="cal-empty" />;
+              }
+              const on = selected.has(day);
+              const isToday = settings.month === todayKey && day === todayDate;
+              return (
+                <button
+                  key={day}
+                  type="button"
+                  className={`cal-day${on ? ' is-on' : ''}${isToday ? ' is-today' : ''}`}
+                  onClick={() => toggle(day)}
+                >
+                  {day}
+                </button>
+              );
+            })}
+          </div>
+          <div className="cal-legend" aria-label="근무일 안내">
+            <span className="cal-legend-item">
+              <span className="cal-legend-swatch is-on" aria-hidden="true" />
+              근무
+            </span>
+            <span className="cal-legend-item">
+              <span className="cal-legend-swatch" aria-hidden="true" />
+              휴무
+            </span>
+          </div>
+        </article>
       </div>
-      <div className="cal-weekdays">
-        {WEEKDAYS.map((label) => (
-          <span key={label}>{label}</span>
-        ))}
-      </div>
-      <div className="cal-grid">
-        {cells.map((day, index) => {
-          if (day == null) {
-            return <span key={`empty-${index}`} className="cal-empty" />;
-          }
-          const on = selected.has(day);
-          const isToday = settings.month === todayKey && day === todayDate;
-          return (
-            <button
-              key={day}
-              type="button"
-              className={`cal-day${on ? ' is-on' : ''}${isToday ? ' is-today' : ''}`}
-              onClick={() => toggle(day)}
-            >
-              {day}
-            </button>
-          );
-        })}
-      </div>
-    </Sheet>
+    </div>
   );
 }
