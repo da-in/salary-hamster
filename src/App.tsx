@@ -54,7 +54,7 @@ export default function App() {
   return (
     <div className="app">
       <header className="app-brand">
-        <p className="app-name">월급받는 햄사원</p>
+        <h1 className="app-name">햄사원의 월급 카운터 v1.0</h1>
       </header>
       <div className="hero">
         <button

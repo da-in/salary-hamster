@@ -18,4 +18,6 @@
   --font-display: 'OkMallangW', 'DearFromsol', 'Apple SD Gothic Neo', 'Noto Sans KR',
     sans-serif;
   --font-body: 'DearFromsol', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+  --font-ui: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR',
+    sans-serif;
 }
