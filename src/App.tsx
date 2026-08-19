@@ -57,6 +57,15 @@ export default function App() {
         <h1 className="app-name">햄사원의 월급 카운터 v1.0</h1>
       </header>
       <div className="hero">
+        <p
+          className={state === 'working' ? 'earned-label is-live' : 'earned-label'}
+          aria-label={
+            state === 'working' ? '오늘 번 돈, 실시간' : '오늘 번 돈'
+          }
+        >
+          <span className="earned-live" aria-hidden="true" />
+          오늘 번 돈
+        </p>
         <button
           type="button"
           className="earned"
