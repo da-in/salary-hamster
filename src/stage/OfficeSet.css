@@ -1,0 +1,106 @@
+.office-set {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.42;
+}
+
+.office-window,
+.office-clock {
+  position: absolute;
+  overflow: visible;
+  color: var(--ink);
+}
+
+.office-window {
+  left: 12%;
+  top: -56px;
+  width: min(112px, 30vw);
+  transform: rotate(-2.4deg);
+}
+
+.office-clock {
+  right: 10%;
+  top: -36px;
+  width: min(66px, 17vw);
+  transform: rotate(3.2deg);
+}
+
+.office-stroke {
+  stroke: currentColor;
+  stroke-width: 3.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+
+.office-stroke-thin {
+  stroke-width: 2.6;
+}
+
+.office-sky {
+  fill: color-mix(in srgb, #e7eef6 70%, var(--paper));
+}
+
+.office-building {
+  fill: color-mix(in srgb, var(--ink) 16%, var(--paper));
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.office-building.is-far {
+  fill: color-mix(in srgb, var(--ink) 10%, var(--paper));
+}
+
+.office-lights {
+  fill: color-mix(in srgb, var(--paper) 70%, #fff);
+}
+
+.office-sill {
+  fill: var(--paper);
+  stroke: currentColor;
+  stroke-width: 3.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.office-clock-face {
+  fill: var(--paper);
+}
+
+.office-clock-ticks {
+  stroke: currentColor;
+  stroke-width: 2.8;
+  stroke-linecap: round;
+}
+
+.office-clock-hands {
+  stroke: currentColor;
+  stroke-width: 3.6;
+  stroke-linecap: round;
+}
+
+.office-clock-hands.is-minute {
+  stroke-width: 2.6;
+}
+
+.office-clock-hub {
+  fill: var(--ink);
+}
+
+@media (max-width: 360px) {
+  .office-window {
+    left: 8%;
+    top: -44px;
+    width: min(96px, 28vw);
+  }
+
+  .office-clock {
+    right: 6%;
+    top: -22px;
+    width: min(56px, 16vw);
+  }
+}

@@ -81,6 +81,7 @@ export default function App() {
         {copy ? <p className="status">{copy}</p> : <p className="status status-empty">&nbsp;</p>}
       </div>
       <Stage
+        now={now}
         working={state === 'working'}
         onOpenCalendar={() => setSheet('calendar')}
         onOpenContract={() => setSheet('contract')}
