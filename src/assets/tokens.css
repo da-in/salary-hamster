@@ -1,14 +1,16 @@
 :root {
   --ink: #1a1a1a;
-  --paper: #fffef9;
+  --paper: #fbf6ea;
   --paper-line: rgba(26, 26, 26, 0.08);
-  --muted: #444;
-  --muted-soft: #333;
+  --muted: #5c5348;
+  --muted-soft: #3d3832;
   --accent: #6b4226;
   --accent-light: #c4a574;
+  --stamp: #c24a3a;
 
   --stroke: 3;
   --stroke-thin: 2.2;
+  --stroke-hair: 1.6;
   --stroke-bold: 3.4;
 
   --radius-sm: 10px 12px 8px 11px;
@@ -17,6 +19,7 @@
 
   --font-display: 'OkMallangW', 'DearFromsol', 'Apple SD Gothic Neo', 'Noto Sans KR',
     sans-serif;
+  --font-counter: 'Rubik', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
   --font-body: 'DearFromsol', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
   --font-ui: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR',
     sans-serif;

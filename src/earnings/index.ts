@@ -135,7 +135,7 @@ export function formatWon(
   format: EarnedFormat = 'decimal',
 ): string {
   if (format === 'integer') {
-    return `${Math.floor(amount).toLocaleString('ko-KR')} won`;
+    return Math.floor(amount).toLocaleString('ko-KR');
   }
   return amount.toLocaleString('ko-KR', {
     minimumFractionDigits: 2,

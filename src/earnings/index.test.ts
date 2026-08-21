@@ -128,7 +128,7 @@ describe('helpers', () => {
   });
 
   it('formats won as an integer', () => {
-    expect(formatWon(1234.5, 'integer')).toBe('1,234 won');
+    expect(formatWon(1234.5, 'integer')).toBe('1,234');
   });
 
   it('returns copy for idle states only', () => {

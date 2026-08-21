@@ -54,7 +54,7 @@ export default function App() {
   return (
     <div className="app">
       <header className="app-brand">
-        <h1 className="app-name">햄사원의 월급 카운터 v1.0</h1>
+        <h1 className="app-name">햄사원의 월급 카운터</h1>
       </header>
       <div className="hero">
         <p
@@ -81,7 +81,10 @@ export default function App() {
             )
           }
         >
-          <span className="earned-value">{formatWon(earned, earnedFormat)}</span>
+          <span className="earned-amount">
+            <span className="earned-value">{formatWon(earned, earnedFormat)}</span>
+            <span className="earned-unit">원</span>
+          </span>
           <span className="earned-dots" aria-hidden="true">
             <span className={earnedFormat === 'decimal' ? 'is-on' : undefined} />
             <span className={earnedFormat === 'integer' ? 'is-on' : undefined} />
