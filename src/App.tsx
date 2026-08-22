@@ -21,7 +21,7 @@ export default function App() {
   const [now, setNow] = useState(() => new Date());
   const [settings, setSettings] = useState<AppSettings>(() => defaultSettings(new Date()));
   const [sheet, setSheet] = useState<Sheet>(null);
-  const [earnedFormat, setEarnedFormat] = useState<EarnedFormat>('decimal');
+  const [earnedFormat, setEarnedFormat] = useState<EarnedFormat>('integer');
 
   useEffect(() => {
     void loadSettings(new Date()).then(setSettings);
@@ -110,19 +110,19 @@ export default function App() {
                   <input
                     type="radio"
                     name="earned-format"
-                    checked={earnedFormat === 'decimal'}
-                    onChange={() => setEarnedFormat('decimal')}
+                    checked={earnedFormat === 'integer'}
+                    onChange={() => setEarnedFormat('integer')}
                   />
-                  소수점
+                  정수
                 </label>
                 <label className="win-radio">
                   <input
                     type="radio"
                     name="earned-format"
-                    checked={earnedFormat === 'integer'}
-                    onChange={() => setEarnedFormat('integer')}
+                    checked={earnedFormat === 'decimal'}
+                    onChange={() => setEarnedFormat('decimal')}
                   />
-                  정수
+                  소수점
                 </label>
               </div>
               {copy ? (
