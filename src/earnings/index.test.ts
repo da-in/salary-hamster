@@ -3,11 +3,19 @@ import {
   clockState,
   defaultSettings,
   ensureCurrentMonth,
+  formatRemainingDuration,
   formatWon,
   hoursBetween,
+  minutesUntilNextCommute,
+  minutesUntilWorkEnd,
   roundWon2,
+  nextCommuteProgress,
+  nextWorkdayCaption,
+  progressCaption,
+  panelLabel,
   stateCopy,
   todayEarned,
+  workdayProgress,
   weekdayDatesOfMonth,
 } from './index.ts';
 import type { AppSettings } from './index.ts';
@@ -131,10 +139,123 @@ describe('helpers', () => {
     expect(formatWon(1234.5, 'integer')).toBe('1,234');
   });
 
-  it('returns copy for idle states only', () => {
-    expect(stateCopy('beforeWork')).toBe('아직 출근 전');
-    expect(stateCopy('afterWork')).toBe('오늘 이만큼');
-    expect(stateCopy('dayOff')).toBe('오늘은 쉬는 날');
+  it('returns panel label for each clock state', () => {
+    expect(panelLabel('dayOff')).toBe('오늘');
+    expect(panelLabel('beforeWork')).toBe('출근 준비 중');
+    expect(panelLabel('working')).toBe('돈 버는 중');
+    expect(panelLabel('afterWork')).toBe('오늘 근무 끝!');
+  });
+
+  it('keeps stateCopy for idle workday states only', () => {
+    expect(stateCopy('beforeWork')).toBe('출근 준비 중');
+    expect(stateCopy('afterWork')).toBe('오늘 근무 끝!');
+    expect(stateCopy('dayOff')).toBeNull();
     expect(stateCopy('working')).toBeNull();
+  });
+});
+
+describe('nextWorkdayCaption', () => {
+  const settings = augustSettings();
+
+  it('finds the next selected weekday in the same month', () => {
+    expect(nextWorkdayCaption(at(2026, 8, 22, 10, 0), settings)).toBe(
+      '다음 근무일 · 8/24 (월)',
+    );
+  });
+
+  it('rolls into the next month after the last workday', () => {
+    expect(nextWorkdayCaption(at(2026, 8, 31, 10, 0), settings)).toBe(
+      '다음 근무일 · 9/1 (화)',
+    );
+  });
+});
+
+describe('formatRemainingDuration', () => {
+  it('always shows hours and minutes', () => {
+    expect(formatRemainingDuration(0)).toBe('0시간 0분');
+    expect(formatRemainingDuration(45)).toBe('0시간 45분');
+    expect(formatRemainingDuration(90)).toBe('1시간 30분');
+  });
+});
+
+describe('minutesUntilWorkEnd', () => {
+  const settings = augustSettings();
+
+  it('counts down to the end of today', () => {
+    expect(minutesUntilWorkEnd(at(2026, 8, 19, 13, 30), settings)).toBe(270);
+    expect(minutesUntilWorkEnd(at(2026, 8, 19, 18, 0), settings)).toBe(0);
+  });
+});
+
+describe('minutesUntilNextCommute', () => {
+  const settings = augustSettings();
+
+  it('counts down to the next work start', () => {
+    expect(minutesUntilNextCommute(at(2026, 8, 19, 8, 0), settings)).toBe(60);
+    expect(minutesUntilNextCommute(at(2026, 8, 22, 12, 0), settings)).toBeGreaterThan(
+      60,
+    );
+  });
+});
+
+describe('nextCommuteProgress', () => {
+  const settings = augustSettings();
+
+  it('fills as the next commute gets closer on a work morning', () => {
+    const progress = nextCommuteProgress(at(2026, 8, 19, 8, 0), settings);
+    expect(progress).toBeGreaterThan(0.8);
+    expect(progress).toBeLessThan(1);
+  });
+
+  it('stays at 0 while working', () => {
+    expect(nextCommuteProgress(at(2026, 8, 19, 12, 0), settings)).toBe(0);
+  });
+
+  it('advances after work toward the next commute', () => {
+    const progress = nextCommuteProgress(at(2026, 8, 19, 20, 0), settings);
+    expect(progress).toBeGreaterThan(0);
+    expect(progress).toBeLessThan(1);
+  });
+
+  it('advances on a day off', () => {
+    const progress = nextCommuteProgress(at(2026, 8, 22, 12, 0), settings);
+    expect(progress).toBeGreaterThan(0);
+    expect(progress).toBeLessThan(1);
+  });
+});
+
+describe('workdayProgress', () => {
+  const settings = augustSettings();
+
+  it('tracks elapsed fraction during work hours', () => {
+    expect(workdayProgress(at(2026, 8, 19, 8, 0), settings)).toBe(0);
+    expect(workdayProgress(at(2026, 8, 19, 13, 30), settings)).toBe(0.5);
+    expect(workdayProgress(at(2026, 8, 19, 18, 0), settings)).toBe(1);
+  });
+
+  it('is 0 on a day off', () => {
+    expect(workdayProgress(at(2026, 8, 22, 10, 0), settings)).toBe(0);
+  });
+});
+
+describe('progressCaption', () => {
+  const settings = augustSettings();
+
+  it('describes workday progress', () => {
+    expect(progressCaption(at(2026, 8, 19, 8, 0), settings, 'beforeWork')).toBe(
+      '1시간 후 출근 · 09:00–18:00',
+    );
+    expect(progressCaption(at(2026, 8, 19, 13, 30), settings, 'working')).toBe(
+      '50% · 퇴근까지 4시간 30분',
+    );
+    expect(progressCaption(at(2026, 8, 19, 18, 0), settings, 'afterWork')).toBe(
+      '100% · 18:00 퇴근 완료',
+    );
+  });
+
+  it('shows monthly schedule on a day off', () => {
+    expect(progressCaption(at(2026, 8, 22, 10, 0), settings, 'dayOff')).toBe(
+      '이번 달 21일 근무',
+    );
   });
 });

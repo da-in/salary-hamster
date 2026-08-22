@@ -1,15 +1,20 @@
 import { useEffect, useState } from 'react';
 import calendarSheetBackground from './assets/stickers/calendar-shell-front.png';
 import contractSheetBackground from './assets/stickers/contract-shell.png';
+import { WinProgressBar } from './components/WinProgressBar.tsx';
 import {
   clockState,
+  dayOffHeadline,
   defaultSettings,
   ensureCurrentMonth,
   formatWon,
-  stateCopy,
+  minutesUntilNextCommute,
+  minutesUntilWorkEnd,
+  nextCommuteProgress,
+  panelLabel,
   todayEarned,
+  workdayProgress,
   type AppSettings,
-  type EarnedFormat,
 } from './earnings/index.ts';
 import { loadSettings, saveSettings } from './sdk/storage.ts';
 import { CalendarSheet } from './sheets/CalendarSheet.tsx';
@@ -18,6 +23,7 @@ import { Stage } from './stage/Stage.tsx';
 import './App.css';
 
 type Sheet = 'calendar' | 'contract' | null;
+type ViewMode = 'simple' | 'detailed';
 
 const sheetBackgrounds = [calendarSheetBackground, contractSheetBackground];
 let sheetBackgroundPreloadStarted = false;
@@ -38,7 +44,7 @@ export default function App() {
   const [now, setNow] = useState(() => new Date());
   const [settings, setSettings] = useState<AppSettings>(() => defaultSettings(new Date()));
   const [sheet, setSheet] = useState<Sheet>(null);
-  const [earnedFormat, setEarnedFormat] = useState<EarnedFormat>('integer');
+  const [viewMode, setViewMode] = useState<ViewMode>('simple');
 
   useEffect(() => {
     preloadSheetBackgrounds();
@@ -65,7 +71,28 @@ export default function App() {
   const resolved = ensureCurrentMonth(settings, now);
   const earned = todayEarned(now, resolved);
   const state = clockState(now, resolved);
-  const copy = stateCopy(state);
+  const workProgress = workdayProgress(now, resolved);
+  const commuteProgress = nextCommuteProgress(now, resolved);
+  const minutesUntilEnd = minutesUntilWorkEnd(now, resolved);
+  const minutesUntilCommute = minutesUntilNextCommute(now, resolved);
+  const showUntilWorkEnd = state === 'working';
+  const earnedFormat = viewMode === 'simple' ? 'integer' : 'decimal';
+
+  const detailProgressBar = showUntilWorkEnd ? (
+    <WinProgressBar
+      label="퇴근까지"
+      value={workProgress}
+      remainingMinutes={minutesUntilEnd}
+      ariaLabel="퇴근까지 남은 시간"
+    />
+  ) : (
+    <WinProgressBar
+      label="다음 출근까지"
+      value={commuteProgress}
+      remainingMinutes={minutesUntilCommute}
+      ariaLabel="다음 출근까지 남은 시간"
+    />
+  );
 
   function commit(next: AppSettings) {
     setSettings(next);
@@ -92,65 +119,82 @@ export default function App() {
               </div>
             </header>
             <div className="hero-body">
-              <p
-                className="earned-label"
-                aria-label={
-                  state === 'working' ? '오늘 번 돈, 실시간' : '오늘 번 돈'
-                }
-              >
-                오늘 번 돈
-              </p>
-              <button
-                type="button"
-                className="earned"
-                aria-live="polite"
-                aria-label={
-                  earnedFormat === 'decimal'
-                    ? '소수점 없이 보기'
-                    : '소수점 두 자리로 보기'
-                }
-                onClick={() =>
-                  setEarnedFormat((current) =>
-                    current === 'decimal' ? 'integer' : 'decimal',
-                  )
-                }
-              >
-                <span className="earned-amount">
-                  <span className="earned-value">
-                    {formatWon(earned, earnedFormat)}
-                  </span>
-                  <span className="earned-unit">원</span>
-                </span>
-              </button>
               <div
                 className="earned-radios"
                 role="radiogroup"
-                aria-label="금액 표시 형식"
+                aria-label="보기 방식"
               >
                 <label className="win-radio">
                   <input
                     type="radio"
-                    name="earned-format"
-                    checked={earnedFormat === 'integer'}
-                    onChange={() => setEarnedFormat('integer')}
+                    name="earned-view"
+                    checked={viewMode === 'simple'}
+                    onChange={() => setViewMode('simple')}
                   />
-                  정수
+                  <span>간단히</span>
                 </label>
                 <label className="win-radio">
                   <input
                     type="radio"
-                    name="earned-format"
-                    checked={earnedFormat === 'decimal'}
-                    onChange={() => setEarnedFormat('decimal')}
+                    name="earned-view"
+                    checked={viewMode === 'detailed'}
+                    onChange={() => setViewMode('detailed')}
                   />
-                  소수점
+                  <span>자세히</span>
                 </label>
               </div>
-              {copy ? (
-                <p className="status">{copy}</p>
-              ) : (
-                <p className="status status-empty">&nbsp;</p>
-              )}
+              <div
+                className={
+                  state === 'dayOff' ? 'hero-tab-panel is-day-off' : 'hero-tab-panel'
+                }
+              >
+                {state === 'dayOff' ? (
+                  <>
+                    <p className="day-off-message" role="status" aria-live="polite">
+                      {dayOffHeadline()}
+                    </p>
+                    {viewMode === 'detailed' ? (
+                      <div className="earned-detail">{detailProgressBar}</div>
+                    ) : null}
+                  </>
+                ) : (
+                  <>
+                    <div
+                      className={
+                        state === 'afterWork'
+                          ? 'earned-field is-done'
+                          : 'earned-field'
+                      }
+                    >
+                      <p
+                        className="win-progress-label earned-label"
+                        role="status"
+                        aria-label={
+                          state === 'working'
+                            ? `${panelLabel(state)}, 실시간`
+                            : panelLabel(state)
+                        }
+                      >
+                        {panelLabel(state)}
+                        {state === 'beforeWork' || state === 'working' ? (
+                          <span className="earned-label-dots" aria-hidden="true" />
+                        ) : null}
+                      </p>
+                      <div className="earned-display" aria-live="polite">
+                        <span className="earned-amount">
+                          <span className="earned-value">
+                            {formatWon(earned, earnedFormat)}
+                          </span>
+                          <span className="earned-unit">원</span>
+                        </span>
+                      </div>
+                    </div>
+                    {viewMode === 'detailed' ? (
+                      <div className="earned-detail">{detailProgressBar}</div>
+                    ) : null}
+                  </>
+                )}
+              </div>
             </div>
           </section>
         </div>

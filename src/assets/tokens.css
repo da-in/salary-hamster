@@ -25,4 +25,7 @@
     'Noto Sans KR', sans-serif;
   --font-ui: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo',
     'Noto Sans KR', sans-serif;
+
+  --stage-gap: 12px;
+  --stage-top: clamp(236px, 32svh, 264px);
 }

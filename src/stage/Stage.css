@@ -1,20 +1,22 @@
 .stage {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  justify-content: center;
-  flex: 1 1 320px;
+  position: absolute;
+  top: var(--stage-top);
+  left: 0;
+  right: 0;
+  bottom: 0;
   width: 100%;
   max-width: 420px;
-  min-height: 320px;
-  margin: clamp(32px, 6svh, 56px) auto 0;
-  overflow: visible;
+  height: auto;
+  margin: 0 auto;
+  padding-top: 30px;
+  box-sizing: border-box;
+  overflow: hidden;
 }
 
 .stage-customize {
   position: absolute;
   right: 0;
-  top: -27px;
+  top: 0;
   z-index: 20;
   display: flex;
   align-items: center;
