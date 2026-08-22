@@ -1,72 +1,55 @@
 .desk-scene {
   position: relative;
   width: 100%;
-  height: 320px;
+  height: 100%;
+  min-height: 320px;
+}
+
+.office-chair-item {
+  width: min(140px, 38vw);
   z-index: 1;
 }
 
-.desk-props {
-  position: absolute;
-  left: -28px;
-  right: -14px;
-  bottom: 36px;
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  padding: 0 2px;
-  z-index: 6;
-}
-
-.desk-top {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 248px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-end;
-}
-
-.office-chair {
-  position: absolute;
-  left: calc(50% + 18px);
-  bottom: 48px;
-  width: 140px;
+.office-chair,
+.desk-frame,
+.stage-deco-coffee {
+  width: 100%;
   height: auto;
-  margin-left: -70px;
-  z-index: 1;
 }
 
-.desk-frame {
-  position: absolute;
-  left: 16%;
-  bottom: 10px;
+.desk-frame-item {
   width: 68%;
-  height: auto;
   z-index: 4;
 }
 
-.stage-deco {
-  position: absolute;
-  overflow: visible;
+.coffee-item {
+  width: 48px;
+  z-index: 5;
 }
 
-.stage-deco-coffee {
-  width: 48px;
-  left: calc(50% - 112px);
-  bottom: 138px;
+.hamster-item {
+  width: 112px;
   z-index: 5;
+}
+
+.away-item {
+  width: 74px;
+  z-index: 5;
+}
+
+.calendar-item,
+.contract-item {
+  width: 96px;
+  z-index: 6;
+}
+
+.calendar-item .prop,
+.contract-item .prop {
+  width: 100%;
 }
 
 .away-sign {
-  position: absolute;
-  left: 50%;
-  bottom: 172px;
-  width: 148px;
-  margin-left: -74px;
-  z-index: 5;
+  width: 100%;
 }
 
 .away-sign-sticker {
@@ -75,15 +58,11 @@
 }
 
 @media (max-width: 360px) {
-  .away-sign {
-    bottom: 153px;
-    width: 132px;
-    margin-left: -66px;
+  .away-item {
+    width: 66px;
   }
 
-  .stage-deco-coffee {
-    left: calc(50% - 96px);
+  .coffee-item {
     width: 42px;
-    bottom: 132px;
   }
 }

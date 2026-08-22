@@ -3,8 +3,65 @@
   z-index: 1;
   display: flex;
   justify-content: center;
+  flex: 1 1 320px;
   width: 100%;
   max-width: 420px;
+  min-height: 320px;
   margin: clamp(32px, 6svh, 56px) auto 0;
   overflow: visible;
+}
+
+.stage-customize {
+  position: absolute;
+  right: 0;
+  top: -27px;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 5px;
+}
+
+.stage-customize-hint {
+  margin-right: 2px;
+  font-family: var(--font-ui);
+  font-size: 11px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.stage-customize-button {
+  min-height: 22px;
+  padding: 2px 7px;
+  border: 1px solid;
+  border-color: #fff #404040 #404040 #fff;
+  background: #c3c3c3;
+  box-shadow: 1px 1px 0 #000;
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 11px;
+  line-height: 1;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.stage-customize-button:active {
+  border-color: #404040 #fff #fff #404040;
+  box-shadow: inset 1px 1px 0 #808080;
+  transform: translate(1px, 1px);
+}
+
+.stage-customize-button.is-primary {
+  font-weight: 700;
+}
+
+.stage-customize-button:focus-visible {
+  outline: 2px dotted var(--ink);
+  outline-offset: 2px;
+}
+
+@media (max-width: 360px) {
+  .stage-customize-hint {
+    display: none;
+  }
 }

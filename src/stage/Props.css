@@ -43,10 +43,6 @@
   flex-shrink: 0;
 }
 
-.contract-prop {
-  margin-bottom: 80px;
-}
-
 .calendar-prop .prop-label {
   transform: rotate(-2deg);
 }

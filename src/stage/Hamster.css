@@ -1,17 +1,10 @@
 .hamster {
-  position: absolute;
-  left: 50%;
-  bottom: 10px;
-  width: 112px;
+  width: 100%;
   height: auto;
-  margin-left: -56px;
-  z-index: 5;
 }
 
 @media (max-width: 360px) {
-  .hamster {
-    bottom: 8px;
+  .hamster-item {
     width: 100px;
-    margin-left: -50px;
   }
 }

@@ -2,60 +2,32 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  z-index: 0;
+}
+
+.office-set .movable-item {
+  pointer-events: auto;
+}
+
+.office-window .sticker,
+.office-clock .sticker {
+  width: 100%;
+  height: auto;
 }
 
 .office-window {
-  position: absolute;
-  left: 3%;
-  top: 4px;
   width: min(140px, 37vw);
-  height: auto;
 }
 
 .office-clock {
-  position: absolute;
-  right: 3%;
-  top: -14px;
   width: min(64px, 17vw);
-  height: auto;
-}
-
-.office-chrome-orb {
-  position: absolute;
-  border-radius: 50%;
-  background:
-    radial-gradient(circle at 31% 25%, #fff 0 8%, #dfe3e8 20%, #7d848d 48%, #f8f8f8 68%, #3d4248 100%);
-  border: 1px solid rgba(17, 17, 17, 0.25);
-  box-shadow:
-    inset -2px -2px 4px rgba(17, 17, 17, 0.35),
-    2px 3px 4px rgba(17, 17, 17, 0.18);
-}
-
-.office-chrome-orb.is-large {
-  right: 2%;
-  top: 112px;
-  width: 24px;
-  height: 24px;
-}
-
-.office-chrome-orb.is-small {
-  left: 42%;
-  top: 100px;
-  width: 13px;
-  height: 13px;
 }
 
 @media (max-width: 360px) {
   .office-window {
-    left: 2%;
-    top: 6px;
     width: min(132px, 38vw);
   }
 
   .office-clock {
-    right: 1%;
-    top: -10px;
     width: min(52px, 15vw);
   }
 }

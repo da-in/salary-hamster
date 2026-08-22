@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react';
+import calendarSheetBackground from './assets/stickers/calendar-shell-front.png';
+import contractSheetBackground from './assets/stickers/contract-shell.png';
 import {
   clockState,
   defaultSettings,
@@ -17,11 +19,30 @@ import './App.css';
 
 type Sheet = 'calendar' | 'contract' | null;
 
+const sheetBackgrounds = [calendarSheetBackground, contractSheetBackground];
+let sheetBackgroundPreloadStarted = false;
+
+function preloadSheetBackgrounds() {
+  if (sheetBackgroundPreloadStarted) return;
+  sheetBackgroundPreloadStarted = true;
+
+  for (const src of sheetBackgrounds) {
+    const image = new Image();
+    image.decoding = 'async';
+    image.src = src;
+    void image.decode().catch(() => undefined);
+  }
+}
+
 export default function App() {
   const [now, setNow] = useState(() => new Date());
   const [settings, setSettings] = useState<AppSettings>(() => defaultSettings(new Date()));
   const [sheet, setSheet] = useState<Sheet>(null);
   const [earnedFormat, setEarnedFormat] = useState<EarnedFormat>('integer');
+
+  useEffect(() => {
+    preloadSheetBackgrounds();
+  }, []);
 
   useEffect(() => {
     void loadSettings(new Date()).then(setSettings);
