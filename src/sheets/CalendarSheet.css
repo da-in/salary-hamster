@@ -55,15 +55,16 @@
   top: -32px;
   right: clamp(12px, 4cqi, 20px);
   display: grid;
-  width: 28px;
-  height: 28px;
+  width: 32px;
+  height: 30px;
   padding: 0;
   place-items: center;
-  border: 0;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.96);
-  box-shadow: 0 2px 6px rgba(4, 18, 46, 0.26);
-  color: #0b2d69;
+  border: 2px solid;
+  border-color: #fff #404040 #404040 #fff;
+  border-radius: 0;
+  background: #c3c3c3;
+  box-shadow: inset 1px 1px 0 #dfdfdf;
+  color: #111;
   font-size: 0;
 }
 

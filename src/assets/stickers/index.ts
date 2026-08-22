@@ -7,7 +7,6 @@ import desk from './desk.png';
 import hamsterAway from './hamster-away.png';
 import hamsterWork from './hamster-work-shoulder-lanyard.png';
 import officeWindow from './window.png';
-import stamp from './stamp.svg';
 
 export {
   calendar,
@@ -19,5 +18,4 @@ export {
   hamsterAway,
   hamsterWork,
   officeWindow,
-  stamp,
 };

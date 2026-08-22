@@ -1,7 +1,5 @@
 import { useState } from "react";
 import type { AppSettings } from "../earnings/index.ts";
-import { stamp } from "../assets/stickers/index.ts";
-import { Sticker } from "../stage/Sticker.tsx";
 import "./ContractSheet.css";
 
 type ContractSheetProps = {
@@ -57,22 +55,24 @@ export function ContractSheet({
       />
       <div className="contract-stage">
         <article
-          className="contract-paper"
+          className="contract-board"
           role="dialog"
           aria-modal="true"
           aria-labelledby="contract-title"
         >
-          <header className="contract-window-titlebar">
-            <span>EMPLOYMENT_CONTRACT.DOC</span>
-            <button type="button" className="contract-close" onClick={onClose}>
-              ×
-            </button>
-          </header>
-          <div className="contract-frame">
+          <button
+            type="button"
+            className="contract-close"
+            aria-label="근로계약서 닫기"
+            onClick={onClose}
+          >
+            ×
+          </button>
+          <div className="contract-form">
             <h2 id="contract-title" className="contract-title">
               근로계약서
             </h2>
-            <p className="contract-preamble">나는 아래와 같이 근무 함미다.</p>
+            <p className="contract-preamble">근로 조건은 다음과 같습니다.</p>
 
             <section className="contract-article">
               <h3>
@@ -133,12 +133,11 @@ export function ContractSheet({
             <p className="contract-date">{signedDate()}</p>
 
             <div className="contract-sign">
-              <p className="contract-sign-role">근로자</p>
               <div className="contract-sign-row">
+                <p className="contract-sign-role">근로자</p>
                 <p className="contract-sign-name">햄사원</p>
-                <Sticker src={stamp} className="contract-sign-stamp" rotate={-8} />
+                <span className="contract-sign-seal">(인)</span>
               </div>
-              <span className="contract-sign-line" />
             </div>
           </div>
         </article>
