@@ -15,8 +15,8 @@
 
 .office-clock {
   position: absolute;
-  right: 8%;
-  top: 20px;
+  right: 3%;
+  top: -14px;
   width: min(64px, 17vw);
   height: auto;
 }
@@ -54,8 +54,8 @@
   }
 
   .office-clock {
-    right: 4%;
-    top: 20px;
+    right: 1%;
+    top: -10px;
     width: min(52px, 15vw);
   }
 }

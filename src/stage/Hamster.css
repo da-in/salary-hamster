@@ -1,7 +1,7 @@
 .hamster {
   position: absolute;
   left: 50%;
-  bottom: 26px;
+  bottom: 10px;
   width: 112px;
   height: auto;
   margin-left: -56px;
@@ -10,7 +10,7 @@
 
 @media (max-width: 360px) {
   .hamster {
-    bottom: 24px;
+    bottom: 8px;
     width: 100px;
     margin-left: -50px;
   }
