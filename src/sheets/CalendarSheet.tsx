@@ -30,11 +30,12 @@ export function CalendarSheet({ settings, now, onChange, onClose }: CalendarShee
   const todayKey = monthKey(now);
   const todayDate = now.getDate();
   const selected = new Set(settings.selectedDays);
-  const cells = Array.from({ length: offset + last }, (_, index) => {
-    if (index < offset) return null;
+  const cellCount = Math.ceil((offset + last) / 7) * 7;
+  const cells = Array.from({ length: cellCount }, (_, index) => {
+    if (index < offset || index >= offset + last) return null;
     return index - offset + 1;
   });
-  const rows = Math.ceil(cells.length / 7);
+  const rows = cellCount / 7;
 
   function toggle(day: number) {
     const next = selected.has(day)
