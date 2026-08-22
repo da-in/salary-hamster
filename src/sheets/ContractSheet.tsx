@@ -1,6 +1,7 @@
 import { useState } from "react";
 import type { AppSettings } from "../earnings/index.ts";
-import { StampIllustration } from "../assets/illustrations/StampIllustration.tsx";
+import { stamp } from "../assets/stickers/index.ts";
+import { Sticker } from "../stage/Sticker.tsx";
 import "./ContractSheet.css";
 
 type ContractSheetProps = {
@@ -55,17 +56,18 @@ export function ContractSheet({
         onClick={onClose}
       />
       <div className="contract-stage">
-        <div className="contract-layer is-back" aria-hidden="true" />
-        <div className="contract-layer is-mid" aria-hidden="true" />
         <article
           className="contract-paper"
           role="dialog"
           aria-modal="true"
           aria-labelledby="contract-title"
         >
-          <button type="button" className="contract-close" onClick={onClose}>
-            닫기
-          </button>
+          <header className="contract-window-titlebar">
+            <span>EMPLOYMENT_CONTRACT.DOC</span>
+            <button type="button" className="contract-close" onClick={onClose}>
+              ×
+            </button>
+          </header>
           <div className="contract-frame">
             <h2 id="contract-title" className="contract-title">
               근로계약서
@@ -100,26 +102,31 @@ export function ContractSheet({
               <h3>
                 제2조 <span>(근로시간)</span>
               </h3>
-              <p className="contract-clause">
-                출근
-                <label className="contract-blank is-time">
-                  <input
-                    type="time"
-                    aria-label="출근 시각"
-                    value={start}
-                    onChange={(event) => commitTimes(event.target.value, end)}
-                  />
-                </label>
-                부터 퇴근
-                <label className="contract-blank is-time">
-                  <input
-                    type="time"
-                    aria-label="퇴근 시각"
-                    value={end}
-                    onChange={(event) => commitTimes(start, event.target.value)}
-                  />
-                </label>
-                까지로 한다.
+              <p className="contract-clause is-time-clause">
+                <span className="contract-clause-line">
+                  출근
+                  <label className="contract-blank is-time">
+                    <input
+                      type="time"
+                      aria-label="출근 시각"
+                      value={start}
+                      onChange={(event) => commitTimes(event.target.value, end)}
+                    />
+                  </label>
+                  부터
+                </span>
+                <span className="contract-clause-line">
+                  퇴근
+                  <label className="contract-blank is-time">
+                    <input
+                      type="time"
+                      aria-label="퇴근 시각"
+                      value={end}
+                      onChange={(event) => commitTimes(start, event.target.value)}
+                    />
+                  </label>
+                  까지로 한다.
+                </span>
               </p>
             </section>
 
@@ -129,7 +136,7 @@ export function ContractSheet({
               <p className="contract-sign-role">근로자</p>
               <div className="contract-sign-row">
                 <p className="contract-sign-name">햄사원</p>
-                <StampIllustration />
+                <Sticker src={stamp} className="contract-sign-stamp" rotate={-8} />
               </div>
               <span className="contract-sign-line" />
             </div>

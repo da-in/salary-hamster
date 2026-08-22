@@ -9,12 +9,12 @@
   position: absolute;
   left: 0;
   right: 0;
-  bottom: 118px;
+  bottom: 36px;
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
-  padding: 0 4px;
-  z-index: 2;
+  padding: 0 2px;
+  z-index: 6;
 }
 
 .desk-top {
@@ -22,45 +22,68 @@
   left: 0;
   right: 0;
   bottom: 0;
-  height: 168px;
+  height: 248px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: flex-end;
 }
 
+.office-chair {
+  position: absolute;
+  left: calc(50% + 18px);
+  bottom: 48px;
+  width: 140px;
+  height: auto;
+  margin-left: -70px;
+  z-index: 1;
+}
+
 .desk-frame {
-  position: relative;
+  position: absolute;
+  left: 16%;
+  bottom: 10px;
   width: 68%;
   height: auto;
-  user-select: none;
-  z-index: 3;
+  z-index: 4;
 }
 
 .stage-deco {
   position: absolute;
   overflow: visible;
-  pointer-events: none;
 }
 
 .stage-deco-coffee {
-  width: 88px;
-  left: calc(50% - 92px);
-  bottom: 88px;
-  z-index: 4;
-  transform: rotate(-6deg);
+  width: 48px;
+  left: calc(50% - 112px);
+  bottom: 172px;
+  z-index: 5;
 }
 
 .away-sign {
-  width: min(168px, 46vw);
-  margin-bottom: -18px;
-  user-select: none;
-  z-index: 3;
+  position: absolute;
+  left: 50%;
+  bottom: 172px;
+  width: 148px;
+  margin-left: -74px;
+  z-index: 5;
+}
+
+.away-sign-sticker {
+  width: 100%;
+  height: auto;
 }
 
 @media (max-width: 360px) {
+  .away-sign {
+    bottom: 153px;
+    width: 132px;
+    margin-left: -66px;
+  }
+
   .stage-deco-coffee {
-    left: calc(50% - 78px);
-    width: 76px;
+    left: calc(50% - 96px);
+    width: 42px;
+    bottom: 153px;
   }
 }

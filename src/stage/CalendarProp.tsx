@@ -1,5 +1,5 @@
-import { Illustration } from '../assets/illustrations/Illustration.tsx';
-import calendarImage from '../assets/illustrations/calendar.png';
+import { calendar } from '../assets/stickers/index.ts';
+import { Sticker } from './Sticker.tsx';
 
 type CalendarPropProps = {
   onOpen: () => void;
@@ -8,8 +8,8 @@ type CalendarPropProps = {
 export function CalendarProp({ onOpen }: CalendarPropProps) {
   return (
     <button type="button" className="prop calendar-prop" onClick={onOpen}>
+      <Sticker src={calendar} className="prop-icon" rotate={-5} />
       <span className="prop-label">근무일정</span>
-      <Illustration src={calendarImage} className="prop-icon" />
     </button>
   );
 }

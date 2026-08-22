@@ -53,51 +53,92 @@ export default function App() {
 
   return (
     <div className="app">
-      <header className="app-brand">
-        <h1 className="app-name">햄사원의 월급 카운터</h1>
-      </header>
-      <div className="hero">
-        <p
-          className={state === 'working' ? 'earned-label is-live' : 'earned-label'}
-          aria-label={
-            state === 'working' ? '오늘 번 돈, 실시간' : '오늘 번 돈'
-          }
-        >
-          <span className="earned-live" aria-hidden="true" />
-          오늘 번 돈
-        </p>
-        <button
-          type="button"
-          className="earned"
-          aria-live="polite"
-          aria-label={
-            earnedFormat === 'decimal'
-              ? '소수점 없이 보기'
-              : '소수점 두 자리로 보기'
-          }
-          onClick={() =>
-            setEarnedFormat((current) =>
-              current === 'decimal' ? 'integer' : 'decimal',
-            )
-          }
-        >
-          <span className="earned-amount">
-            <span className="earned-value">{formatWon(earned, earnedFormat)}</span>
-            <span className="earned-unit">원</span>
-          </span>
-          <span className="earned-dots" aria-hidden="true">
-            <span className={earnedFormat === 'decimal' ? 'is-on' : undefined} />
-            <span className={earnedFormat === 'integer' ? 'is-on' : undefined} />
-          </span>
-        </button>
-        {copy ? <p className="status">{copy}</p> : <p className="status status-empty">&nbsp;</p>}
+      <div className="scene">
+        <div className="hero">
+          <section
+            className={state === 'working' ? 'hero-window is-live' : 'hero-window'}
+          >
+            <header className="hero-titlebar">
+              <span
+                className="earned-live"
+                aria-hidden="true"
+              />
+              <h1 className="app-name">햄사원의 월급 카운터</h1>
+              <div className="hero-caption" aria-hidden="true">
+                <span className="hero-caption-btn">_</span>
+                <span className="hero-caption-btn">□</span>
+                <span className="hero-caption-btn is-close">×</span>
+              </div>
+            </header>
+            <div className="hero-body">
+              <p
+                className="earned-label"
+                aria-label={
+                  state === 'working' ? '오늘 번 돈, 실시간' : '오늘 번 돈'
+                }
+              >
+                오늘 번 돈
+              </p>
+              <button
+                type="button"
+                className="earned"
+                aria-live="polite"
+                aria-label={
+                  earnedFormat === 'decimal'
+                    ? '소수점 없이 보기'
+                    : '소수점 두 자리로 보기'
+                }
+                onClick={() =>
+                  setEarnedFormat((current) =>
+                    current === 'decimal' ? 'integer' : 'decimal',
+                  )
+                }
+              >
+                <span className="earned-amount">
+                  <span className="earned-value">
+                    {formatWon(earned, earnedFormat)}
+                  </span>
+                  <span className="earned-unit">원</span>
+                </span>
+              </button>
+              <div
+                className="earned-radios"
+                role="radiogroup"
+                aria-label="금액 표시 형식"
+              >
+                <label className="win-radio">
+                  <input
+                    type="radio"
+                    name="earned-format"
+                    checked={earnedFormat === 'decimal'}
+                    onChange={() => setEarnedFormat('decimal')}
+                  />
+                  소수점
+                </label>
+                <label className="win-radio">
+                  <input
+                    type="radio"
+                    name="earned-format"
+                    checked={earnedFormat === 'integer'}
+                    onChange={() => setEarnedFormat('integer')}
+                  />
+                  정수
+                </label>
+              </div>
+              {copy ? (
+                <p className="status">{copy}</p>
+              ) : (
+                <p className="status status-empty">&nbsp;</p>
+              )}
+            </div>
+          </section>
+        </div>
+        <Stage
+          working={state === 'working'}
+          onOpenCalendar={() => setSheet('calendar')}
+          onOpenContract={() => setSheet('contract')}
+        />
       </div>
-      <Stage
-        now={now}
-        working={state === 'working'}
-        onOpenCalendar={() => setSheet('calendar')}
-        onOpenContract={() => setSheet('contract')}
-      />
       {sheet === 'calendar' ? (
         <CalendarSheet
           settings={resolved}

@@ -1,0 +1,12 @@
+.sticker {
+  display: block;
+  pointer-events: none;
+  user-select: none;
+  transform: rotate(var(--sticker-rotate, 0deg));
+  filter:
+    drop-shadow(1.5px 0 0 #fff)
+    drop-shadow(-1.5px 0 0 #fff)
+    drop-shadow(0 1.5px 0 #fff)
+    drop-shadow(0 -1.5px 0 #fff)
+    drop-shadow(2px 3px 4px rgba(17, 17, 17, 0.22));
+}
