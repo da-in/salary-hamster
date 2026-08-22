@@ -43,7 +43,7 @@ export function CalendarSheet({ settings, now, onChange, onClose }: CalendarShee
     onChange({ ...settings, selectedDays: next });
   }
 
-  const [, monthRaw] = settings.month.split('-');
+  const [yearRaw, monthRaw] = settings.month.split('-');
 
   return (
     <div className="cal-root">
@@ -55,21 +55,33 @@ export function CalendarSheet({ settings, now, onChange, onClose }: CalendarShee
           aria-modal="true"
           aria-labelledby="cal-title"
         >
-          <header className="cal-window-titlebar">
-            <span>WORK_CALENDAR.EXE</span>
-            <button type="button" className="cal-close" onClick={onClose}>
-              ×
-            </button>
-          </header>
-          <div className="cal-content">
+          <button type="button" className="cal-close" aria-label="달력 닫기" onClick={onClose}>
+            ×
+          </button>
+          <div className="cal-paper">
             <header className="cal-head">
               <h2 id="cal-title" className="cal-title">
-                {Number(monthRaw)}월 근무일
+                {Number(yearRaw)}년 {Number(monthRaw)}월 근무 일정
               </h2>
+              <div className="cal-legend" aria-label="근무일 안내">
+                <span className="cal-legend-item">
+                  <span className="cal-legend-swatch is-on" aria-hidden="true" />
+                  근무
+                </span>
+                <span className="cal-legend-item">
+                  <span className="cal-legend-swatch" aria-hidden="true" />
+                  휴무
+                </span>
+              </div>
             </header>
             <div className="cal-weekdays">
-              {WEEKDAYS.map((label) => (
-                <span key={label}>{label}</span>
+              {WEEKDAYS.map((label, index) => (
+                <span
+                  key={label}
+                  className={index === 0 ? 'is-sunday' : index === 6 ? 'is-saturday' : ''}
+                >
+                  {label}
+                </span>
               ))}
             </div>
             <div className="cal-grid" style={{ '--cal-rows': rows } as CSSProperties}>
@@ -79,27 +91,22 @@ export function CalendarSheet({ settings, now, onChange, onClose }: CalendarShee
                 }
                 const on = selected.has(day);
                 const isToday = settings.month === todayKey && day === todayDate;
+                const weekday = index % 7;
                 return (
                   <button
                     key={day}
                     type="button"
-                    className={`cal-day${on ? ' is-on' : ''}${isToday ? ' is-today' : ''}`}
+                    className={`cal-day${on ? ' is-on' : ''}${isToday ? ' is-today' : ''}${
+                      weekday === 0 ? ' is-sunday' : weekday === 6 ? ' is-saturday' : ''
+                    }`}
+                    aria-label={`${Number(monthRaw)}월 ${day}일, ${on ? '근무일' : '휴무일'}`}
+                    aria-pressed={on}
                     onClick={() => toggle(day)}
                   >
-                    {day}
+                    <span className="cal-day-number">{day}</span>
                   </button>
                 );
               })}
-            </div>
-            <div className="cal-legend" aria-label="근무일 안내">
-              <span className="cal-legend-item">
-                <span className="cal-legend-swatch is-on" aria-hidden="true" />
-                근무
-              </span>
-              <span className="cal-legend-item">
-                <span className="cal-legend-swatch" aria-hidden="true" />
-                휴무
-              </span>
             </div>
           </div>
         </article>

@@ -5,6 +5,6 @@
   justify-content: center;
   width: 100%;
   max-width: 420px;
-  margin: 12px auto 0;
+  margin: clamp(32px, 6svh, 56px) auto 0;
   overflow: visible;
 }
