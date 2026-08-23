@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { CalendarProp } from './CalendarProp.tsx';
 import { ContractProp } from './ContractProp.tsx';
 import { Desk } from './Desk.tsx';
@@ -13,6 +14,7 @@ import './Stage.css';
 
 type StageProps = {
   working: boolean;
+  customizeSlot: HTMLElement | null;
   onOpenCalendar: () => void;
   onOpenContract: () => void;
 };
@@ -102,6 +104,7 @@ function loadStickerOrder(): StickerId[] {
 
 export function Stage({
   working,
+  customizeSlot,
   onOpenCalendar,
   onOpenContract,
 }: StageProps) {
@@ -137,43 +140,47 @@ export function Stage({
     ]);
   }
 
+  const customizeToolbar = (
+    <div className="stage-customize">
+      {isEditing ? (
+        <>
+          <span className="stage-customize-hint">끌어서 옮겨보세요</span>
+          <button
+            type="button"
+            className="stage-customize-button"
+            onClick={() => {
+              setStickerLayout(defaultStickerLayout);
+              setStickerOrder(defaultStickerOrder);
+            }}
+          >
+            초기화
+          </button>
+          <button
+            type="button"
+            className="stage-customize-button is-primary"
+            onClick={() => setIsEditing(false)}
+          >
+            완료
+          </button>
+        </>
+      ) : (
+        <button
+          type="button"
+          className="stage-customize-button"
+          onClick={() => setIsEditing(true)}
+        >
+          사무실 꾸미기
+        </button>
+      )}
+    </div>
+  );
+
   return (
     <div
       className={isEditing ? 'stage is-editing' : 'stage'}
       ref={stageRef}
     >
-      <div className="stage-customize">
-        {isEditing ? (
-          <>
-            <span className="stage-customize-hint">끌어서 옮겨보세요</span>
-            <button
-              type="button"
-              className="stage-customize-button"
-              onClick={() => {
-                setStickerLayout(defaultStickerLayout);
-                setStickerOrder(defaultStickerOrder);
-              }}
-            >
-              초기화
-            </button>
-            <button
-              type="button"
-              className="stage-customize-button is-primary"
-              onClick={() => setIsEditing(false)}
-            >
-              완료
-            </button>
-          </>
-        ) : (
-          <button
-            type="button"
-            className="stage-customize-button"
-            onClick={() => setIsEditing(true)}
-          >
-            사무실 꾸미기
-          </button>
-        )}
-      </div>
+      {customizeSlot ? createPortal(customizeToolbar, customizeSlot) : null}
       <OfficeSet
         editing={isEditing}
         layout={stickerLayout}

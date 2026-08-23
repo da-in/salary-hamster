@@ -36,6 +36,7 @@ export default function App() {
   const [settings, setSettings] = useState<AppSettings>(() => defaultSettings(new Date()));
   const [sheet, setSheet] = useState<Sheet>(null);
   const [viewMode, setViewMode] = useState<ViewMode>('simple');
+  const [customizeSlot, setCustomizeSlot] = useState<HTMLElement | null>(null);
 
   useEffect(() => {
     void loadSettings(new Date()).then(setSettings);
@@ -199,9 +200,11 @@ export default function App() {
               </div>
             </div>
           </section>
+          <div className="hero-customize" ref={setCustomizeSlot} />
         </div>
         <Stage
           working={isWorking}
+          customizeSlot={customizeSlot}
           onOpenCalendar={() => setSheet('calendar')}
           onOpenContract={() => setSheet('contract')}
         />

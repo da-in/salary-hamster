@@ -26,22 +26,28 @@
   top: 0;
   left: 0;
   right: 0;
+  z-index: 10;
   display: flex;
   flex-direction: column;
   align-items: center;
   width: 100%;
   max-width: 420px;
-  max-height: calc(var(--stage-top) - var(--stage-gap));
   margin: 0 auto;
 }
 
 .hero-window {
   width: 100%;
+  max-height: calc(var(--stage-top) - var(--stage-gap));
   padding: 3px;
   background: #c3c3c3;
   border: 2px solid;
   border-color: #fff #404040 #404040 #fff;
   box-shadow: 1px 1px 0 #000;
+}
+
+.hero-customize {
+  align-self: flex-end;
+  margin-top: var(--stage-gap);
 }
 
 .hero-titlebar {
