@@ -1,24 +1,48 @@
 # 월급 카운터
 
-지금 버는 돈이 실시간으로 올라가요.
+| 항목     | 내용                                                                                                                          |
+| ------ | --------------------------------------------------------------------------------------------------------------------------- |
+| 앱 이름   | 월급 카운터 `hamster-salary-counter`                                                                                             |
+| 부제     | 햄사원과 오늘 번 돈 실시간 확인                                                                                                          |
+| 소개     | 오늘 번 돈을 실시간으로 확인할 수 있어요. 근무 시간에는 금액이 올라가고, 출근 전·퇴근 후·쉬는 날에는 멈춰요. 월급, 출퇴근 시각, 근무일을 설정할 수 있어요. 사무실 꾸미기로 햄사원과 소품 배치를 바꿀 수 있어요. |
+| 기획서    | [docs/product.md](docs/product.md)                                                                                          |
 
-근무 시간 동안 오늘 월급이 책상 위 숫자로 찍히는 앱인토스 미니앱입니다.  
-웹에서도 같은 화면을 볼 수 있습니다.
+## 배포
 
-- 앱 이름: 월급 카운터 (`hamster-salary-counter`)
-- 웹: [hamster-salary-counter.vercel.app](https://hamster-salary-counter.vercel.app)
-- [앱인토스 바이브코딩 챌린지](https://toss.im/apps-in-toss/blog/2608_vibecoding_challenge) 출품
-- 기획서: [docs/product.md](docs/product.md)
+| 항목     | 내용                                                                                   |
+| ------ | ------------------------------------------------------------------------------------ |
+| 웹      | [hamster-salary-counter.vercel.app](https://hamster-salary-counter.vercel.app)       |
+| 토스 미니앱 | 출시 예정, [앱인토스 바이브코딩 챌린지](https://toss.im/apps-in-toss/blog/2608_vibecoding_challenge) |
+
+## 개선 기록
+
+- 2026-08-23 카운터 동작 중 스크린 꺼짐 방지
+- 2026-08-23 이미지 번들 8.5MB → 524KB (`.ait` 8.3MB → 276KB)
 
 ## 실행
 
-Node 24+, pnpm.
+| 항목 | 내용 |
+| --- | --- |
+| Node | 24+ |
+| 패키지 매니저 | pnpm |
+
+### 설치 및 실행
 
 ```bash
 pnpm install
 pnpm dev
-pnpm test
-pnpm build
 ```
 
-앱인토스 묶음은 `pnpm build:ait` 입니다.
+### 테스트
+
+```bash
+pnpm test
+```
+
+### 빌드
+
+```bash
+pnpm build      # 웹 빌드
+pnpm build:ait  # 토스 미니앱 빌드
+```
+
