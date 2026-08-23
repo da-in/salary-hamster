@@ -13,7 +13,18 @@
   overflow: hidden;
 }
 
+html,
 body {
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+  touch-action: none;
+}
+
+body {
+  position: fixed;
+  inset: 0;
+  width: 100%;
   margin: 0;
   background-color: var(--paper);
   background-image: repeating-linear-gradient(
@@ -24,7 +35,6 @@ body {
     var(--paper-line) var(--paper-line-gap)
   );
   background-attachment: fixed;
-  overscroll-behavior: none;
 }
 
 button,
