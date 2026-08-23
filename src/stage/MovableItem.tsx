@@ -9,6 +9,7 @@ import {
   type RefObject,
   type WheelEvent,
 } from 'react';
+import { triggerHaptic } from '../sdk/haptic.ts';
 import './MovableItem.css';
 
 export type StickerId =
@@ -233,6 +234,7 @@ export function MovableItem({
     activeStickerId = id;
     startDragging(clientX, clientY, element);
     onBringToFront(id);
+    triggerHaptic();
     element.setPointerCapture(pointerId);
   }
 
