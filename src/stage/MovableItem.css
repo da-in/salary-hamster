@@ -2,7 +2,7 @@
   position: absolute;
   left: calc(var(--sticker-x) * 100%);
   top: clamp(0px, var(--sticker-y), 100%);
-  transform: translate(-50%, -50%);
+  transform: translate(-50%, -50%) scale(var(--sticker-scale, 1));
   transition:
     transform 180ms cubic-bezier(0.22, 1.15, 0.36, 1),
     filter 180ms ease;
@@ -20,13 +20,20 @@
 }
 
 .movable-item.is-editing:active,
-.movable-item.is-dragging {
+.movable-item.is-dragging,
+.movable-item.is-pinching {
   cursor: grabbing;
 }
 
-.movable-item.is-dragging {
-  transform: translate(-50%, calc(-50% - 5px)) scale(1.045);
+.movable-item.is-dragging,
+.movable-item.is-pinching {
+  transform: translate(-50%, calc(-50% - 5px))
+    scale(calc(var(--sticker-scale, 1) * 1.045));
   filter: drop-shadow(0 8px 7px rgba(17, 17, 17, 0.24));
+}
+
+.movable-item.is-pinching {
+  transition: filter 180ms ease;
 }
 
 .movable-item.is-dragging .sticker {
@@ -47,8 +54,9 @@
     transition: none;
   }
 
-  .movable-item.is-dragging {
-    transform: translate(-50%, -50%);
+  .movable-item.is-dragging,
+  .movable-item.is-pinching {
+    transform: translate(-50%, -50%) scale(var(--sticker-scale, 1));
     filter: drop-shadow(0 8px 8px rgba(17, 17, 17, 0.22));
   }
 }

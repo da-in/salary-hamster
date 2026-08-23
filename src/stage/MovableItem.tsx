@@ -1,4 +1,5 @@
 import {
+  useEffect,
   useRef,
   useState,
   type CSSProperties,
@@ -6,6 +7,7 @@ import {
   type PointerEvent,
   type ReactNode,
   type RefObject,
+  type WheelEvent,
 } from 'react';
 import './MovableItem.css';
 
@@ -23,6 +25,7 @@ export type StickerId =
 export type StickerPosition = {
   x: number;
   y: number;
+  scale: number;
 };
 
 export type StickerLayout = Record<StickerId, StickerPosition>;
@@ -45,9 +48,33 @@ const LONG_PRESS_MS = 500;
 const LONG_PRESS_MOVE_TOLERANCE = 8;
 const KEYBOARD_X_STEP = 0.025;
 const KEYBOARD_Y_STEP = 8;
+const KEYBOARD_SCALE_STEP = 0.08;
+const WHEEL_SCALE_STEP = 0.06;
+const MIN_PINCH_DISTANCE = 8;
+
+export const DEFAULT_STICKER_SCALE = 1;
+export const MIN_STICKER_SCALE = 0.55;
+export const MAX_STICKER_SCALE = 1.85;
+
+let activeStickerId: StickerId | null = null;
 
 function clamp(value: number, min: number, max: number) {
   return Math.min(max, Math.max(min, value));
+}
+
+export function normalizeScale(scale: unknown) {
+  if (typeof scale !== 'number' || !Number.isFinite(scale)) {
+    return DEFAULT_STICKER_SCALE;
+  }
+  return clamp(scale, MIN_STICKER_SCALE, MAX_STICKER_SCALE);
+}
+
+function pointerDistance(
+  pointers: Map<number, { x: number; y: number }>,
+) {
+  const points = [...pointers.values()];
+  if (points.length < 2) return 0;
+  return Math.hypot(points[0].x - points[1].x, points[0].y - points[1].y);
 }
 
 export function MovableItem({
@@ -63,13 +90,23 @@ export function MovableItem({
   onBringToFront,
   onRequestEdit,
 }: MovableItemProps) {
+  const hostRef = useRef<HTMLDivElement>(null);
   const longPressTimer = useRef<number | null>(null);
   const longPressActivated = useRef(false);
   const pointerStart = useRef({ x: 0, y: 0 });
   const lastPointer = useRef({ x: 0, y: 0 });
   const dragOffset = useRef({ x: 0, y: 0 });
   const dragging = useRef(false);
+  const pointers = useRef(new Map<number, { x: number; y: number }>());
+  const pinch = useRef<{ startDistance: number; startScale: number } | null>(
+    null,
+  );
+  const positionRef = useRef(position);
   const [isDragging, setIsDragging] = useState(false);
+  const [isPinching, setIsPinching] = useState(false);
+  const scale = normalizeScale(position.scale);
+
+  positionRef.current = position;
 
   function clearLongPress() {
     if (longPressTimer.current == null) return;
@@ -112,7 +149,24 @@ export function MovableItem({
     onMove(id, {
       x: centerX / containerRect.width,
       y: centerY,
+      scale: normalizeScale(positionRef.current.scale),
     });
+  }
+
+  function applyScale(nextScale: number) {
+    onMove(id, {
+      ...positionRef.current,
+      scale: normalizeScale(nextScale),
+    });
+  }
+
+  function beginPinch() {
+    dragging.current = false;
+    pinch.current = {
+      startDistance: pointerDistance(pointers.current),
+      startScale: normalizeScale(positionRef.current.scale),
+    };
+    setIsPinching(true);
   }
 
   function beginDrag(
@@ -121,17 +175,28 @@ export function MovableItem({
     element: HTMLDivElement,
     pointerId: number,
   ) {
+    activeStickerId = id;
     startDragging(clientX, clientY, element);
     onBringToFront(id);
     element.setPointerCapture(pointerId);
   }
 
   function handlePointerDown(event: PointerEvent<HTMLDivElement>) {
+    if (activeStickerId != null && activeStickerId !== id) return;
+
+    pointers.current.set(event.pointerId, {
+      x: event.clientX,
+      y: event.clientY,
+    });
     pointerStart.current = { x: event.clientX, y: event.clientY };
     lastPointer.current = { x: event.clientX, y: event.clientY };
     longPressActivated.current = false;
 
     if (!editing) {
+      if (pointers.current.size > 1) {
+        clearLongPress();
+        return;
+      }
       const element = event.currentTarget;
       const pointerId = event.pointerId;
       longPressTimer.current = window.setTimeout(() => {
@@ -148,6 +213,13 @@ export function MovableItem({
       return;
     }
 
+    if (pointers.current.size >= 2) {
+      event.currentTarget.setPointerCapture(event.pointerId);
+      onBringToFront(id);
+      beginPinch();
+      return;
+    }
+
     beginDrag(
       event.clientX,
       event.clientY,
@@ -158,6 +230,20 @@ export function MovableItem({
 
   function handlePointerMove(event: PointerEvent<HTMLDivElement>) {
     lastPointer.current = { x: event.clientX, y: event.clientY };
+    if (pointers.current.has(event.pointerId)) {
+      pointers.current.set(event.pointerId, {
+        x: event.clientX,
+        y: event.clientY,
+      });
+    }
+    if (pinch.current != null && pointers.current.size >= 2) {
+      if (pinch.current.startDistance < MIN_PINCH_DISTANCE) return;
+      applyScale(
+        pinch.current.startScale *
+          (pointerDistance(pointers.current) / pinch.current.startDistance),
+      );
+      return;
+    }
     if (dragging.current) {
       moveTo(event.clientX, event.clientY, event.currentTarget);
       return;
@@ -171,22 +257,105 @@ export function MovableItem({
     }
   }
 
-  function handlePointerEnd(event: PointerEvent<HTMLDivElement>) {
+  function finishPointer(event: PointerEvent<HTMLDivElement>) {
+    pointers.current.delete(event.pointerId);
     clearLongPress();
-    dragging.current = false;
-    setIsDragging(false);
     if (event.currentTarget.hasPointerCapture(event.pointerId)) {
       event.currentTarget.releasePointerCapture(event.pointerId);
     }
+
+    if (pointers.current.size >= 2) return;
+
+    pinch.current = null;
+    setIsPinching(false);
+
+    if (pointers.current.size === 1 && editing) {
+      const remaining = [...pointers.current.values()][0];
+      startDragging(remaining.x, remaining.y, event.currentTarget);
+      return;
+    }
+
+    dragging.current = false;
+    setIsDragging(false);
+    if (activeStickerId === id) activeStickerId = null;
   }
+
+  useEffect(() => {
+    if (!isDragging) return;
+
+    function onWindowPointerDown(event: globalThis.PointerEvent) {
+      if (activeStickerId !== id) return;
+      if (pointers.current.has(event.pointerId)) return;
+      pointers.current.set(event.pointerId, {
+        x: event.clientX,
+        y: event.clientY,
+      });
+      if (pointers.current.size >= 2) beginPinch();
+    }
+
+    function onWindowPointerMove(event: globalThis.PointerEvent) {
+      if (activeStickerId !== id) return;
+      if (!pointers.current.has(event.pointerId)) return;
+      pointers.current.set(event.pointerId, {
+        x: event.clientX,
+        y: event.clientY,
+      });
+      if (pinch.current == null || pointers.current.size < 2) return;
+      if (pinch.current.startDistance < MIN_PINCH_DISTANCE) return;
+      applyScale(
+        pinch.current.startScale *
+          (pointerDistance(pointers.current) / pinch.current.startDistance),
+      );
+    }
+
+    function onWindowPointerUp(event: globalThis.PointerEvent) {
+      if (activeStickerId !== id) return;
+      if (!pointers.current.has(event.pointerId)) return;
+      pointers.current.delete(event.pointerId);
+      if (pointers.current.size >= 2) return;
+      pinch.current = null;
+      setIsPinching(false);
+      if (pointers.current.size === 1 && hostRef.current != null) {
+        const remaining = [...pointers.current.values()][0];
+        startDragging(remaining.x, remaining.y, hostRef.current);
+        return;
+      }
+      dragging.current = false;
+      setIsDragging(false);
+      if (activeStickerId === id) activeStickerId = null;
+    }
+
+    window.addEventListener('pointerdown', onWindowPointerDown);
+    window.addEventListener('pointermove', onWindowPointerMove);
+    window.addEventListener('pointerup', onWindowPointerUp);
+    window.addEventListener('pointercancel', onWindowPointerUp);
+    return () => {
+      window.removeEventListener('pointerdown', onWindowPointerDown);
+      window.removeEventListener('pointermove', onWindowPointerMove);
+      window.removeEventListener('pointerup', onWindowPointerUp);
+      window.removeEventListener('pointercancel', onWindowPointerUp);
+    };
+  }, [id, isDragging]);
 
   function handleKeyDown(event: KeyboardEvent<HTMLDivElement>) {
     if (!editing) return;
+    if (event.key === '+' || event.key === '=' || event.key === 'Add') {
+      event.preventDefault();
+      onBringToFront(id);
+      applyScale(scale + KEYBOARD_SCALE_STEP);
+      return;
+    }
+    if (event.key === '-' || event.key === '_' || event.key === 'Subtract') {
+      event.preventDefault();
+      onBringToFront(id);
+      applyScale(scale - KEYBOARD_SCALE_STEP);
+      return;
+    }
     const changes: Partial<Record<typeof event.key, StickerPosition>> = {
-      ArrowLeft: { x: position.x - KEYBOARD_X_STEP, y: position.y },
-      ArrowRight: { x: position.x + KEYBOARD_X_STEP, y: position.y },
-      ArrowUp: { x: position.x, y: position.y - KEYBOARD_Y_STEP },
-      ArrowDown: { x: position.x, y: position.y + KEYBOARD_Y_STEP },
+      ArrowLeft: { x: position.x - KEYBOARD_X_STEP, y: position.y, scale },
+      ArrowRight: { x: position.x + KEYBOARD_X_STEP, y: position.y, scale },
+      ArrowUp: { x: position.x, y: position.y - KEYBOARD_Y_STEP, scale },
+      ArrowDown: { x: position.x, y: position.y + KEYBOARD_Y_STEP, scale },
     };
     const next = changes[event.key];
     if (next == null) return;
@@ -201,22 +370,33 @@ export function MovableItem({
     onMove(id, {
       x: clamp(next.x, 0, 1),
       y: clamp(next.y, itemRect.height / 2, maxY),
+      scale,
     });
+  }
+
+  function handleWheel(event: WheelEvent<HTMLDivElement>) {
+    if (!editing) return;
+    event.preventDefault();
+    onBringToFront(id);
+    applyScale(scale + (event.deltaY < 0 ? WHEEL_SCALE_STEP : -WHEEL_SCALE_STEP));
   }
 
   const style = {
     '--sticker-x': position.x,
     '--sticker-y': `${position.y}px`,
-    zIndex: isDragging ? 100 : stackIndex,
+    '--sticker-scale': scale,
+    zIndex: isDragging || isPinching ? 100 : stackIndex,
   } as CSSProperties;
 
   return (
     <div
+      ref={hostRef}
       className={[
         'movable-item',
         className,
         editing ? 'is-editing' : '',
         isDragging ? 'is-dragging' : '',
+        isPinching ? 'is-pinching' : '',
       ].filter(Boolean).join(' ')}
       style={style}
       draggable={false}
@@ -224,7 +404,7 @@ export function MovableItem({
       tabIndex={editing ? 0 : -1}
       aria-label={
         editing
-          ? `${label} 이동. 드래그하거나 방향키를 사용하세요.`
+          ? `${label} 이동과 크기 조절. 드래그하거나 두 손가락으로 확대하세요.`
           : undefined
       }
       onClickCapture={(event) => {
@@ -236,8 +416,9 @@ export function MovableItem({
       }}
       onPointerDown={handlePointerDown}
       onPointerMove={handlePointerMove}
-      onPointerUp={handlePointerEnd}
-      onPointerCancel={handlePointerEnd}
+      onPointerUp={finishPointer}
+      onPointerCancel={finishPointer}
+      onWheel={handleWheel}
       onContextMenu={(event) => event.preventDefault()}
       onKeyDown={handleKeyDown}
     >

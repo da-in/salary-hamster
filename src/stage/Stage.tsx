@@ -4,6 +4,8 @@ import { CalendarProp } from './CalendarProp.tsx';
 import { ContractProp } from './ContractProp.tsx';
 import { Desk } from './Desk.tsx';
 import {
+  DEFAULT_STICKER_SCALE,
+  normalizeScale,
   type StickerId,
   type StickerLayout,
   type StickerPosition,
@@ -22,16 +24,20 @@ type StageProps = {
 const LAYOUT_STORAGE_KEY = 'hamster-salary-counter.sticker-layout';
 const ORDER_STORAGE_KEY = 'hamster-salary-counter.sticker-order';
 
+function placed(x: number, y: number): StickerPosition {
+  return { x, y, scale: DEFAULT_STICKER_SCALE };
+}
+
 const defaultStickerLayout: StickerLayout = {
-  window: { x: 0.27, y: 68 },
-  clock: { x: 0.8, y: 68 },
-  chair: { x: 0.51, y: 194 },
-  coffee: { x: 0.7, y: 145 },
-  hamster: { x: 0.51, y: 300 },
-  away: { x: 0.36, y: 168 },
-  desk: { x: 0.51, y: 247 },
-  calendar: { x: 0.13, y: 318 },
-  contract: { x: 0.87, y: 306 },
+  window: placed(0.27, 68),
+  clock: placed(0.8, 68),
+  chair: placed(0.51, 194),
+  coffee: placed(0.7, 145),
+  hamster: placed(0.51, 300),
+  away: placed(0.36, 168),
+  desk: placed(0.51, 247),
+  calendar: placed(0.13, 318),
+  contract: placed(0.87, 306),
 };
 
 const stickerIds = Object.keys(defaultStickerLayout) as StickerId[];
@@ -64,8 +70,9 @@ function isPosition(value: unknown): value is StickerPosition {
 }
 
 function migratePosition(position: StickerPosition): StickerPosition {
-  if (position.y > 1) return position;
-  return { x: position.x, y: position.y * LEGACY_STAGE_HEIGHT };
+  const scale = normalizeScale(position.scale);
+  if (position.y > 1) return { ...position, scale };
+  return { x: position.x, y: position.y * LEGACY_STAGE_HEIGHT, scale };
 }
 
 function loadStickerLayout(): StickerLayout {
@@ -85,11 +92,14 @@ function loadStickerLayout(): StickerLayout {
 
 const POSITION_X_EPSILON = 0.001;
 const POSITION_Y_EPSILON = 1;
+const POSITION_SCALE_EPSILON = 0.02;
 
 function isSamePosition(left: StickerPosition, right: StickerPosition) {
   return (
     Math.abs(left.x - right.x) <= POSITION_X_EPSILON &&
-    Math.abs(left.y - right.y) <= POSITION_Y_EPSILON
+    Math.abs(left.y - right.y) <= POSITION_Y_EPSILON &&
+    Math.abs(normalizeScale(left.scale) - normalizeScale(right.scale)) <=
+      POSITION_SCALE_EPSILON
   );
 }
 
@@ -165,7 +175,7 @@ export function Stage({
     <div className="stage-customize">
       {isEditing ? (
         <>
-          <span className="stage-customize-hint">끌어서 옮겨보세요</span>
+          <span className="stage-customize-hint">이동 · 두 손가락으로 크기</span>
           <button
             type="button"
             className="stage-customize-button"
