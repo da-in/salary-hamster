@@ -141,15 +141,20 @@
 
 .contract-clause.is-time-clause {
   display: grid;
+  justify-items: start;
   gap: 7px;
 }
 
 .contract-clause-line {
   display: flex;
   align-items: baseline;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: 6px;
   white-space: nowrap;
+}
+
+.contract-clause-label {
+  flex: 0 0 2.4em;
 }
 
 .contract-blank {

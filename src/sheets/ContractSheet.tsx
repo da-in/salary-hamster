@@ -104,7 +104,7 @@ export function ContractSheet({
               </h3>
               <p className="contract-clause is-time-clause">
                 <span className="contract-clause-line">
-                  출근
+                  <span className="contract-clause-label">출근</span>
                   <label className="contract-blank is-time">
                     <input
                       type="time"
@@ -116,7 +116,7 @@ export function ContractSheet({
                   부터
                 </span>
                 <span className="contract-clause-line">
-                  퇴근
+                  <span className="contract-clause-label">퇴근</span>
                   <label className="contract-blank is-time">
                     <input
                       type="time"
