@@ -1,5 +1,6 @@
 import {
   useRef,
+  useState,
   type CSSProperties,
   type KeyboardEvent,
   type PointerEvent,
@@ -65,8 +66,10 @@ export function MovableItem({
   const longPressTimer = useRef<number | null>(null);
   const longPressActivated = useRef(false);
   const pointerStart = useRef({ x: 0, y: 0 });
+  const lastPointer = useRef({ x: 0, y: 0 });
   const dragOffset = useRef({ x: 0, y: 0 });
   const dragging = useRef(false);
+  const [isDragging, setIsDragging] = useState(false);
 
   function clearLongPress() {
     if (longPressTimer.current == null) return;
@@ -85,6 +88,7 @@ export function MovableItem({
       y: clientY - (rect.top + rect.height / 2),
     };
     dragging.current = true;
+    setIsDragging(true);
   }
 
   function moveTo(clientX: number, clientY: number, element: HTMLDivElement) {
@@ -111,41 +115,66 @@ export function MovableItem({
     });
   }
 
+  function beginDrag(
+    clientX: number,
+    clientY: number,
+    element: HTMLDivElement,
+    pointerId: number,
+  ) {
+    startDragging(clientX, clientY, element);
+    onBringToFront(id);
+    element.setPointerCapture(pointerId);
+  }
+
   function handlePointerDown(event: PointerEvent<HTMLDivElement>) {
     pointerStart.current = { x: event.clientX, y: event.clientY };
+    lastPointer.current = { x: event.clientX, y: event.clientY };
     longPressActivated.current = false;
 
     if (!editing) {
+      const element = event.currentTarget;
+      const pointerId = event.pointerId;
       longPressTimer.current = window.setTimeout(() => {
         longPressTimer.current = null;
         longPressActivated.current = true;
         onRequestEdit();
+        beginDrag(
+          lastPointer.current.x,
+          lastPointer.current.y,
+          element,
+          pointerId,
+        );
       }, LONG_PRESS_MS);
       return;
     }
 
-    startDragging(event.clientX, event.clientY, event.currentTarget);
-    onBringToFront(id);
-    event.currentTarget.setPointerCapture(event.pointerId);
+    beginDrag(
+      event.clientX,
+      event.clientY,
+      event.currentTarget,
+      event.pointerId,
+    );
   }
 
   function handlePointerMove(event: PointerEvent<HTMLDivElement>) {
+    lastPointer.current = { x: event.clientX, y: event.clientY };
+    if (dragging.current) {
+      moveTo(event.clientX, event.clientY, event.currentTarget);
+      return;
+    }
     if (!editing) {
       const distance = Math.hypot(
         event.clientX - pointerStart.current.x,
         event.clientY - pointerStart.current.y,
       );
       if (distance > LONG_PRESS_MOVE_TOLERANCE) clearLongPress();
-      return;
-    }
-    if (dragging.current) {
-      moveTo(event.clientX, event.clientY, event.currentTarget);
     }
   }
 
   function handlePointerEnd(event: PointerEvent<HTMLDivElement>) {
     clearLongPress();
     dragging.current = false;
+    setIsDragging(false);
     if (event.currentTarget.hasPointerCapture(event.pointerId)) {
       event.currentTarget.releasePointerCapture(event.pointerId);
     }
@@ -178,7 +207,7 @@ export function MovableItem({
   const style = {
     '--sticker-x': position.x,
     '--sticker-y': `${position.y}px`,
-    zIndex: stackIndex,
+    zIndex: isDragging ? 100 : stackIndex,
   } as CSSProperties;
 
   return (
@@ -187,6 +216,7 @@ export function MovableItem({
         'movable-item',
         className,
         editing ? 'is-editing' : '',
+        isDragging ? 'is-dragging' : '',
       ].filter(Boolean).join(' ')}
       style={style}
       draggable={false}

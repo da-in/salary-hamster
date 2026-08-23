@@ -10,7 +10,7 @@
   margin: 0 auto;
   padding-top: 30px;
   box-sizing: border-box;
-  overflow: hidden;
+  overflow: visible;
 }
 
 .stage-customize {
@@ -43,10 +43,16 @@
   -webkit-tap-highlight-color: transparent;
 }
 
-.stage-customize-button:active {
+.stage-customize-button:active:not(:disabled) {
   border-color: #404040 #fff #fff #404040;
   box-shadow: inset 1px 1px 0 #808080;
   transform: translate(1px, 1px);
+}
+
+.stage-customize-button:disabled {
+  color: #808080;
+  text-shadow: 1px 1px 0 #fff;
+  cursor: default;
 }
 
 .stage-customize-button.is-primary {

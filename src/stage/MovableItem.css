@@ -3,6 +3,9 @@
   left: calc(var(--sticker-x) * 100%);
   top: clamp(0px, var(--sticker-y), 100%);
   transform: translate(-50%, -50%);
+  transition:
+    transform 180ms cubic-bezier(0.22, 1.15, 0.36, 1),
+    filter 180ms ease;
   -webkit-tap-highlight-color: transparent;
   user-select: none;
 }
@@ -12,25 +15,40 @@
   touch-action: none;
 }
 
-.movable-item.is-editing::after {
-  content: "";
-  position: absolute;
-  inset: -7px;
-  border: 1px dashed var(--ink);
-  border-radius: 6px;
-  background: rgba(255, 255, 255, 0.16);
-  pointer-events: none;
-}
-
 .movable-item.is-editing > * {
   pointer-events: none;
 }
 
-.movable-item.is-editing:active {
+.movable-item.is-editing:active,
+.movable-item.is-dragging {
   cursor: grabbing;
+}
+
+.movable-item.is-dragging {
+  transform: translate(-50%, calc(-50% - 5px)) scale(1.045);
+  filter: drop-shadow(0 8px 7px rgba(17, 17, 17, 0.24));
+}
+
+.movable-item.is-dragging .sticker {
+  filter:
+    drop-shadow(1.5px 0 0 #fff)
+    drop-shadow(-1.5px 0 0 #fff)
+    drop-shadow(0 1.5px 0 #fff)
+    drop-shadow(0 -1.5px 0 #fff);
 }
 
 .movable-item.is-editing:focus-visible {
   outline: 2px dotted var(--ink);
   outline-offset: 9px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .movable-item {
+    transition: none;
+  }
+
+  .movable-item.is-dragging {
+    transform: translate(-50%, -50%);
+    filter: drop-shadow(0 8px 8px rgba(17, 17, 17, 0.22));
+  }
 }

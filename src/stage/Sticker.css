@@ -1,12 +1,87 @@
 .sticker {
+  position: relative;
   display: block;
   pointer-events: none;
   user-select: none;
   transform: rotate(var(--sticker-rotate, 0deg));
+  transition: filter 180ms ease;
   filter:
     drop-shadow(1.5px 0 0 #fff)
     drop-shadow(-1.5px 0 0 #fff)
     drop-shadow(0 1.5px 0 #fff)
     drop-shadow(0 -1.5px 0 #fff)
     drop-shadow(2px 3px 4px rgba(17, 17, 17, 0.22));
+}
+
+.sticker-art {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+  user-select: none;
+}
+
+.sticker-holo {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    linear-gradient(
+      118deg,
+      transparent 12%,
+      rgba(90, 210, 255, 0.7) 32%,
+      rgba(255, 255, 255, 0.55) 42%,
+      rgba(255, 120, 210, 0.62) 52%,
+      rgba(255, 210, 90, 0.55) 64%,
+      transparent 86%
+    );
+  background-size: 240% 240%;
+  mix-blend-mode: overlay;
+  -webkit-mask-image: var(--sticker-src);
+  mask-image: var(--sticker-src);
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  transition: opacity 220ms ease;
+}
+
+.movable-item.is-editing .sticker-holo {
+  opacity: 0.85;
+  animation: sticker-holo-shift 6s ease-in-out infinite;
+}
+
+.movable-item.is-dragging .sticker-holo {
+  opacity: 1;
+}
+
+.movable-item:nth-child(2n) .sticker-holo {
+  animation-delay: -2s;
+}
+
+.movable-item:nth-child(3n) .sticker-holo {
+  animation-delay: -4s;
+}
+
+@keyframes sticker-holo-shift {
+  0%,
+  100% {
+    background-position: 8% 42%;
+  }
+
+  50% {
+    background-position: 92% 58%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sticker-holo {
+    transition: none;
+  }
+
+  .movable-item.is-editing .sticker-holo {
+    animation: none;
+    background-position: 40% 50%;
+  }
 }

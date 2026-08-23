@@ -83,6 +83,27 @@ function loadStickerLayout(): StickerLayout {
   }
 }
 
+const POSITION_X_EPSILON = 0.001;
+const POSITION_Y_EPSILON = 1;
+
+function isSamePosition(left: StickerPosition, right: StickerPosition) {
+  return (
+    Math.abs(left.x - right.x) <= POSITION_X_EPSILON &&
+    Math.abs(left.y - right.y) <= POSITION_Y_EPSILON
+  );
+}
+
+function isDefaultOffice(
+  layout: StickerLayout,
+  order: StickerId[],
+) {
+  return (
+    stickerIds.every((id) => isSamePosition(layout[id], defaultStickerLayout[id])) &&
+    order.length === defaultStickerOrder.length &&
+    order.every((id, index) => id === defaultStickerOrder[index])
+  );
+}
+
 function loadStickerOrder(): StickerId[] {
   try {
     const parsed = JSON.parse(
@@ -148,6 +169,7 @@ export function Stage({
           <button
             type="button"
             className="stage-customize-button"
+            disabled={isDefaultOffice(stickerLayout, stickerOrder)}
             onClick={() => {
               setStickerLayout(defaultStickerLayout);
               setStickerOrder(defaultStickerOrder);

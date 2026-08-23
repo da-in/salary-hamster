@@ -10,16 +10,22 @@ type StickerProps = {
 export function Sticker({ src, className, rotate = 0 }: StickerProps) {
   const style = {
     '--sticker-rotate': `${rotate}deg`,
+    '--sticker-src': `url("${src}")`,
   } as CSSProperties;
 
   return (
-    <img
-      src={src}
+    <span
       className={['sticker', className].filter(Boolean).join(' ')}
       style={style}
-      alt=""
-      aria-hidden="true"
-      draggable={false}
-    />
+    >
+      <img
+        src={src}
+        className="sticker-art"
+        alt=""
+        aria-hidden="true"
+        draggable={false}
+      />
+      <span className="sticker-holo" aria-hidden="true" />
+    </span>
   );
 }
