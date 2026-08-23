@@ -5,7 +5,7 @@ import {
 } from '../earnings/index.ts';
 import { parseSettings } from '../settings/parse.ts';
 
-const STORAGE_KEY = 'salary-hamster.settings';
+const STORAGE_KEY = 'hamster-salary-counter.settings';
 
 function readLocalFallback(): string | null {
   try {

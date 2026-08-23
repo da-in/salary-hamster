@@ -17,8 +17,8 @@ type StageProps = {
   onOpenContract: () => void;
 };
 
-const LAYOUT_STORAGE_KEY = 'salary-hamster.sticker-layout';
-const ORDER_STORAGE_KEY = 'salary-hamster.sticker-order';
+const LAYOUT_STORAGE_KEY = 'hamster-salary-counter.sticker-layout';
+const ORDER_STORAGE_KEY = 'hamster-salary-counter.sticker-order';
 
 const defaultStickerLayout: StickerLayout = {
   window: { x: 0.27, y: 68 },
