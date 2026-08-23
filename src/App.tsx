@@ -1,6 +1,4 @@
-import { useEffect, useState } from 'react';
-import calendarSheetBackground from './assets/stickers/calendar-shell-front.png';
-import contractSheetBackground from './assets/stickers/contract-shell.png';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { WinProgressBar } from './components/WinProgressBar.tsx';
 import {
   clockState,
@@ -18,38 +16,26 @@ import {
 } from './earnings/index.ts';
 import { setScreenAwake } from './sdk/screen.ts';
 import { loadSettings, saveSettings } from './sdk/storage.ts';
-import { CalendarSheet } from './sheets/CalendarSheet.tsx';
-import { ContractSheet } from './sheets/ContractSheet.tsx';
 import { Stage } from './stage/Stage.tsx';
 import './App.css';
 
+const CalendarSheet = lazy(async () => {
+  const module = await import('./sheets/CalendarSheet.tsx');
+  return { default: module.CalendarSheet };
+});
+const ContractSheet = lazy(async () => {
+  const module = await import('./sheets/ContractSheet.tsx');
+  return { default: module.ContractSheet };
+});
+
 type Sheet = 'calendar' | 'contract' | null;
 type ViewMode = 'simple' | 'detailed';
-
-const sheetBackgrounds = [calendarSheetBackground, contractSheetBackground];
-let sheetBackgroundPreloadStarted = false;
-
-function preloadSheetBackgrounds() {
-  if (sheetBackgroundPreloadStarted) return;
-  sheetBackgroundPreloadStarted = true;
-
-  for (const src of sheetBackgrounds) {
-    const image = new Image();
-    image.decoding = 'async';
-    image.src = src;
-    void image.decode().catch(() => undefined);
-  }
-}
 
 export default function App() {
   const [now, setNow] = useState(() => new Date());
   const [settings, setSettings] = useState<AppSettings>(() => defaultSettings(new Date()));
   const [sheet, setSheet] = useState<Sheet>(null);
   const [viewMode, setViewMode] = useState<ViewMode>('simple');
-
-  useEffect(() => {
-    preloadSheetBackgrounds();
-  }, []);
 
   useEffect(() => {
     void loadSettings(new Date()).then(setSettings);
@@ -220,21 +206,23 @@ export default function App() {
           onOpenContract={() => setSheet('contract')}
         />
       </div>
-      {sheet === 'calendar' ? (
-        <CalendarSheet
-          settings={resolved}
-          now={now}
-          onChange={commit}
-          onClose={() => setSheet(null)}
-        />
-      ) : null}
-      {sheet === 'contract' ? (
-        <ContractSheet
-          settings={resolved}
-          onChange={commit}
-          onClose={() => setSheet(null)}
-        />
-      ) : null}
+      <Suspense fallback={null}>
+        {sheet === 'calendar' ? (
+          <CalendarSheet
+            settings={resolved}
+            now={now}
+            onChange={commit}
+            onClose={() => setSheet(null)}
+          />
+        ) : null}
+        {sheet === 'contract' ? (
+          <ContractSheet
+            settings={resolved}
+            onChange={commit}
+            onClose={() => setSheet(null)}
+          />
+        ) : null}
+      </Suspense>
     </div>
   );
 }

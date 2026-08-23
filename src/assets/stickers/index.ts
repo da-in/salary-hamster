@@ -1,12 +1,12 @@
-import calendar from './calendar.png';
-import chair from './chair.png';
-import clock from './clock.png';
-import coffee from './coffee.png';
-import contract from './contract.png';
-import desk from './desk.png';
-import hamsterAway from './hamster-away.png';
-import hamsterWork from './hamster-work-shoulder-lanyard.png';
-import officeWindow from './window.png';
+import calendar from './calendar.webp';
+import chair from './chair.webp';
+import clock from './clock.webp';
+import coffee from './coffee.webp';
+import contract from './contract.webp';
+import desk from './desk.webp';
+import hamsterAway from './hamster-away.webp';
+import hamsterWork from './hamster-work-shoulder-lanyard.webp';
+import officeWindow from './window.webp';
 
 export {
   calendar,

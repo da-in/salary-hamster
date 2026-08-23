@@ -34,7 +34,7 @@
   aspect-ratio: 1024 / 1466;
   container-type: inline-size;
   overflow: visible;
-  background: url('../assets/stickers/contract-shell.png') center / 100% 100% no-repeat;
+  background: url('../assets/stickers/contract-shell.webp') center / 100% 100% no-repeat;
 }
 
 .contract-form {
