@@ -16,6 +16,7 @@ import {
   workdayProgress,
   type AppSettings,
 } from './earnings/index.ts';
+import { setScreenAwake } from './sdk/screen.ts';
 import { loadSettings, saveSettings } from './sdk/storage.ts';
 import { CalendarSheet } from './sheets/CalendarSheet.tsx';
 import { ContractSheet } from './sheets/ContractSheet.tsx';
@@ -75,10 +76,27 @@ export default function App() {
   const commuteProgress = nextCommuteProgress(now, resolved);
   const minutesUntilEnd = minutesUntilWorkEnd(now, resolved);
   const minutesUntilCommute = minutesUntilNextCommute(now, resolved);
-  const showUntilWorkEnd = state === 'working';
+  const isWorking = state === 'working';
   const earnedFormat = viewMode === 'simple' ? 'integer' : 'decimal';
 
-  const detailProgressBar = showUntilWorkEnd ? (
+  useEffect(() => {
+    if (!isWorking) return;
+
+    void setScreenAwake(true);
+
+    // 토스 앱을 벗어나면 항상 켜짐 모드가 풀릴 수 있어서 돌아올 때 다시 건다.
+    function reapplyOnForeground() {
+      if (document.visibilityState === 'visible') void setScreenAwake(true);
+    }
+
+    document.addEventListener('visibilitychange', reapplyOnForeground);
+    return () => {
+      document.removeEventListener('visibilitychange', reapplyOnForeground);
+      void setScreenAwake(false);
+    };
+  }, [isWorking]);
+
+  const detailProgressBar = isWorking ? (
     <WinProgressBar
       label="퇴근까지"
       value={workProgress}
@@ -104,7 +122,7 @@ export default function App() {
       <div className="scene">
         <div className="hero">
           <section
-            className={state === 'working' ? 'hero-window is-live' : 'hero-window'}
+            className={isWorking ? 'hero-window is-live' : 'hero-window'}
           >
             <header className="hero-titlebar">
               <span
@@ -170,9 +188,7 @@ export default function App() {
                         className="win-progress-label earned-label"
                         role="status"
                         aria-label={
-                          state === 'working'
-                            ? `${panelLabel(state)}, 실시간`
-                            : panelLabel(state)
+                          isWorking ? `${panelLabel(state)}, 실시간` : panelLabel(state)
                         }
                       >
                         {panelLabel(state)}
@@ -199,7 +215,7 @@ export default function App() {
           </section>
         </div>
         <Stage
-          working={state === 'working'}
+          working={isWorking}
           onOpenCalendar={() => setSheet('calendar')}
           onOpenContract={() => setSheet('contract')}
         />
